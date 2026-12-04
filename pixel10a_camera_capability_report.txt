@@ -1,0 +1,584 @@
+================================================================================
+PIXEL MASTER CAMERA - PHASE 1 HARDWARE CAPABILITY REPORT
+================================================================================
+
+1. DEVICE INFORMATION
+---------------------
+Manufacturer       : Google
+Model              : Pixel 10a
+Device / Hardware  : stallion / stallion
+Android Version    : 17
+SDK Version        : 37
+Security Patch     : 2026-11-05
+Camera Permission  : Granted
+Camera Count       : 2
+Concurrent Sets    : 0+1
+Inspected At       : 2026-12-03 23:24:53 GMT+05:30
+
+2. INDIVIDUAL CAMERA REPORTS
+----------------------------
+=== CAMERA ID: 0 ===
+[Identification]
+  Lens Facing              : BACK
+  Hardware Support Level   : FULL [Supported]
+  Available Capabilities   : BACKWARD_COMPATIBLE, BURST_CAPTURE, CONSTRAINED_HIGH_SPEED_VIDEO, LOGICAL_MULTI_CAMERA, MANUAL_POST_PROCESSING, MANUAL_SENSOR, RAW, READ_SENSOR_SETTINGS, STREAM_USE_CASE
+  Physical Camera IDs      : 2, 3
+  Sensor Orientation       : 90 deg
+  Active Array Size        : 4000x3000 [0, 0, 4000, 3000]
+  Pixel Array Size         : 4000x3000 (12.00 MP)
+  Sensor Physical Size     : 6.40 x 4.80 mm
+[Manual Controls]
+  MANUAL_SENSOR            : Supported (Exposure & ISO ranges reported)
+  MANUAL_POST_PROCESSING   : Supported
+  READ_SENSOR_SETTINGS     : Supported
+  Exposure Time Range      : 56968 .. 16000002085 ns (57.0 us (1/17554 s) .. 16.00 s)
+  ISO Sensitivity Range    : 29 .. 7213
+  Max Analog Sensitivity   : 1849
+  Max Frame Duration       : 16000002085 ns
+  Frame Duration Range     : 16666666 .. 16000002085 ns (16.67 ms (~1/60 s) .. 16.00 s)
+  Minimum Focus Distance   : 20.00 D (5.0 cm)
+  Hyperfocal Distance      : 0.27 D (3.77 m)
+  Focus Calibration        : APPROXIMATE
+  AF Modes                 : OFF, AUTO, MACRO, CONTINUOUS_VIDEO, CONTINUOUS_PICTURE, EDOF
+  AE Modes                 : OFF, ON, ON_AUTO_FLASH, ON_ALWAYS_FLASH
+  AWB Modes                : OFF, AUTO, INCANDESCENT, FLUORESCENT, WARM_FLUORESCENT, DAYLIGHT, CLOUDY_DAYLIGHT, TWILIGHT, SHADE
+  AE Compensation Range    : [-24, 24]
+  AE Compensation Step     : 1/6 (0.167 EV), range [-4.00 .. +4.00 EV]
+  AE Lock Available        : Supported
+  AWB Lock Available       : Supported
+[Lens & Stabilization]
+  Available Apertures      : f/1.7
+  Available Focal Lengths  : 4.53 mm
+  Optical Stabilization    : OFF, ON
+  Video Stabilization      : OFF, ON, PREVIEW_STABILIZATION
+  Lens Distortion          : LENS_DISTORTION: 0.1730767, -0.3440328, 0.25525713, 0.0, 0.0
+  Distortion Correction    : OFF, FAST
+  Intrinsic Calibration    : 2714.304, 2714.304, 1991.6426, 1502.3524, 0.0
+[RAW Capabilities]
+  RAW_SENSOR Support       : Supported (3 RAW_SENSOR size(s) exposed)
+  RAW Formats Exposed      : RAW_SENSOR, RAW10
+  Maximum RAW Output Size  : 4000x3000 (12.00 MP)
+  RAW Output Resolutions   : 4000x3000, 4000x2256, 2000x1500
+  Color Filter Arrangement : GRBG
+  Sensor White Level       : 1023
+  DNG Capture Feasibility  : Requires runtime testing (RAW_SENSOR present, READ_SENSOR_SETTINGS present, CFA=GRBG; DngCreator requires TotalCaptureResult verification at runtime)
+  RAW + JPEG Simultaneous  : Supported (CameraDeviceSetup=true (1920x1080 + JPEG 4000x3000 + RAW 4000x3000))
+[JPEG & Preview Capabilities]
+  Max Preview Resolution   : 1920x1080 (Camera2 PREVIEW <=1080p bound; max PRIVATE is 4000x3000)
+  Max PRIVATE Resolution   : 4000x3000 (12.00 MP)
+  High-Res Capture         : Unsupported (No high-res or max-res streams exposed)
+  JPEG Resolutions (12)    : 4000x3000, 3840x2160, 4000x2000, 3264x2448, 3264x1836, 2560x1920, 2688x1512, 1920x1920, 2560x1280, 2048x1536, 1920x1440, 1920x1080
+  YUV_420_888 (29)         : 4000x3000, 3840x2160, 4000x2000, 3264x2448, 3264x1836, 2560x1920, 2688x1512, 1920x1920, 2560x1280, 2048x1536, 1920x1440, 1920x1080, 1600x1200, 1920x960, 1792x1008, 1440x1080, 1344x1008, 1280x960, 1080x1080, 1280x720, 1024x768, 1024x576, 800x600, 720x480, 640x480, 640x360, 352x288, 320x240, 176x144
+  PRIVATE (29)             : 4000x3000, 3840x2160, 4000x2000, 3264x2448, 3264x1836, 2560x1920, 2688x1512, 1920x1920, 2560x1280, 2048x1536, 1920x1440, 1920x1080, 1600x1200, 1920x960, 1792x1008, 1440x1080, 1344x1008, 1280x960, 1080x1080, 1280x720, 1024x768, 1024x576, 800x600, 720x480, 640x480, 640x360, 352x288, 320x240, 176x144
+  Stream Combinations (76) :
+    - [Mandatory] Simple preview, GPU video processing, or no-preview video recording: PRIVATE(4000x3000)
+    - [Mandatory] No-viewfinder still image capture: JPEG(4000x3000)
+    - [Mandatory] In-application video/image processing: YUV_420_888(4000x3000)
+    - [Mandatory] Standard still imaging: PRIVATE(1920x1080) + JPEG(4000x3000)
+    - [Mandatory] In-app processing plus still capture: YUV_420_888(1920x1080) + JPEG(4000x3000)
+    - [Mandatory] Standard recording: PRIVATE(1920x1080) + PRIVATE(1920x1080)
+    - [Mandatory] Preview plus in-app processing: PRIVATE(1920x1080) + YUV_420_888(1920x1080)
+    - [Mandatory] Still capture plus in-app processing: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + JPEG(4000x3000)
+    - [Mandatory] High-resolution video recording with preview: PRIVATE(1920x1080) + PRIVATE(3840x2160)
+    - [Mandatory] High-resolution in-app video processing with preview: PRIVATE(1920x1080) + YUV_420_888(3840x2160)
+    - [Mandatory] Two-input in-app video processing: YUV_420_888(1920x1080) + YUV_420_888(3840x2160)
+    - [Mandatory] High-resolution recording with video snapshot: PRIVATE(1920x1080) + PRIVATE(3840x2160) + JPEG(3840x2160)
+    - [Mandatory] High-resolution in-app processing with video snapshot: PRIVATE(1920x1080) + YUV_420_888(3840x2160) + JPEG(3840x2160)
+    - [Mandatory] Two-input in-app processing with still capture: YUV_420_888(1920x1080) + YUV_420_888(1920x1080) + JPEG(4000x3000)
+    - [Mandatory] Maximum-resolution GPU processing with preview: PRIVATE(1920x1080) + PRIVATE(4000x3000)
+    - [Mandatory] Maximum-resolution in-app processing with preview: PRIVATE(1920x1080) + YUV_420_888(4000x3000)
+    - [Mandatory] Maximum-resolution two-input in-app processsing: YUV_420_888(1920x1080) + YUV_420_888(4000x3000)
+    - [Mandatory] Maximum-resolution GPU processing with preview: PRIVATE(4000x3000) + PRIVATE(4000x3000)
+    - [Mandatory] Maximum-resolution in-app processing with preview: PRIVATE(4000x3000) + YUV_420_888(4000x3000)
+    - [Mandatory] Maximum-resolution two-input in-app processing: YUV_420_888(4000x3000) + YUV_420_888(4000x3000)
+    - [Mandatory] Video recording with maximum-size video snapshot: PRIVATE(1920x1080) + PRIVATE(1920x1080) + JPEG(4000x3000)
+    - [Mandatory] Standard video recording plus maximum-resolution in-app processing: YUV_420_888(640x480) + PRIVATE(1920x1080) + YUV_420_888(4000x3000)
+    - [Mandatory] Preview plus two-input maximum-resolution in-app processing: YUV_420_888(640x480) + YUV_420_888(1920x1080) + YUV_420_888(4000x3000)
+    - [Mandatory] No-preview DNG capture: RAW_SENSOR(4000x3000)
+    - [Mandatory] Standard DNG capture: PRIVATE(1920x1080) + RAW_SENSOR(4000x3000)
+    - [Mandatory] In-app processing plus DNG capture: YUV_420_888(1920x1080) + RAW_SENSOR(4000x3000)
+    - [Mandatory] Video recording with DNG capture: PRIVATE(1920x1080) + PRIVATE(1920x1080) + RAW_SENSOR(4000x3000)
+    - [Mandatory] Preview with in-app processing and DNG capture: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + RAW_SENSOR(4000x3000)
+    - [Mandatory] Two-input in-app processing plus DNG capture: YUV_420_888(1920x1080) + YUV_420_888(1920x1080) + RAW_SENSOR(4000x3000)
+    - [Mandatory] Still capture with simultaneous JPEG and DNG: PRIVATE(1920x1080) + JPEG(4000x3000) + RAW_SENSOR(4000x3000)
+    - [Mandatory] In-app processing with simultaneous JPEG and DNG: YUV_420_888(1920x1080) + JPEG(4000x3000) + RAW_SENSOR(4000x3000)
+    - [Concurrent] In-app video / image processing: YUV_420_888(1920x1440)
+    - [Concurrent] preview / preview to GPU: PRIVATE(1920x1440)
+    - [Concurrent] No view-finder still image capture: JPEG(1920x1440)
+    - [Concurrent] Two-input in app video / image processing: YUV_420_888(1280x720) + YUV_420_888(1920x1440)
+    - [Concurrent] High resolution video recording with preview: PRIVATE(1280x720) + PRIVATE(1920x1440)
+    - [Concurrent] In-app video / image processing with preview: PRIVATE(1280x720) + YUV_420_888(1920x1440)
+    - [Concurrent] In-app video / image processing with preview: YUV_420_888(1280x720) + PRIVATE(1920x1440)
+    - [Concurrent] Standard still image capture: PRIVATE(1280x720) + JPEG(1920x1440)
+    - [Concurrent] Standard still image capture: YUV_420_888(1280x720) + JPEG(1920x1440)
+    - [PreviewStab] Stabilized preview, GPU video processing, or no-preview stabilized recording: PRIVATE(1920x1440)
+    - [PreviewStab] Stabilized preview, GPU video processing, or no-preview stabilized recording: YUV_420_888(1920x1440)
+    - [PreviewStab] Standard JPEG still imaging with stabilized preview: JPEG(4000x3000) + PRIVATE(1920x1440)
+    - [PreviewStab] Standard YUV still imaging with stabilized preview: YUV_420_888(4000x3000) + PRIVATE(1920x1440)
+    - [PreviewStab] Standard YUV still imaging with stabilized in-app image processing stream: YUV_420_888(4000x3000) + YUV_420_888(1920x1440)
+    - [PreviewStab] Standard JPEG still imaging with stabilized in-app image processing stream: JPEG(4000x3000) + YUV_420_888(1920x1440)
+    - [PreviewStab] High-resolution video recording with preview both streams stabilized: PRIVATE(1920x1440) + PRIVATE(1920x1080)
+    - [PreviewStab] High-resolution video recording with preview both streams stabilized: PRIVATE(1920x1440) + YUV_420_888(1920x1080)
+    - [PreviewStab] High-resolution video recording with preview both streams stabilized: YUV_420_888(1920x1440) + YUV_420_888(1920x1080)
+    - [PreviewStab] High-resolution video recording with preview both streams stabilized: YUV_420_888(1920x1440) + PRIVATE(1920x1080)
+    - [UseCase] Simple preview: PRIVATE(1920x1080)
+    - [UseCase] Simple in-application image processing: YUV_420_888(1920x1080)
+    - [UseCase] Simple video recording: PRIVATE(3840x2160)
+    - [UseCase] Simple in-application video processing: YUV_420_888(3840x2160)
+    - [UseCase] Simple JPEG still capture: JPEG(4000x3000)
+    - [UseCase] Simple YUV still capture: YUV_420_888(4000x3000)
+    - [UseCase] Multi-purpose stream for preview, video and still capture: PRIVATE(1920x1440)
+    - [UseCase] Multi-purpose YUV stream for preview, video and still capture: YUV_420_888(1920x1440)
+    - [UseCase] Simple video call: PRIVATE(1920x1440)
+    - [UseCase] Simple YUV video call: YUV_420_888(1920x1440)
+    - [UseCase] Preview with JPEG still image capture: PRIVATE(1920x1080) + JPEG(4000x3000)
+    - [UseCase] Preview with YUV still image capture: PRIVATE(1920x1080) + YUV_420_888(4000x3000)
+    - [UseCase] Preview with video recording: PRIVATE(1920x1080) + PRIVATE(3840x2160)
+    - [UseCase] Preview with in-application video processing: PRIVATE(1920x1080) + YUV_420_888(3840x2160)
+    - [UseCase] Preview with in-application image processing: PRIVATE(1920x1080) + YUV_420_888(1920x1080)
+    - [UseCase] Preview with video call: PRIVATE(1920x1080) + PRIVATE(1920x1440)
+    - [UseCase] Preview with YUV video call: PRIVATE(1920x1080) + YUV_420_888(1920x1440)
+    - [UseCase] Multi-purpose stream with JPEG still capture: PRIVATE(1920x1440) + JPEG(4000x3000)
+    - [UseCase] Multi-purpose stream with YUV still capture: PRIVATE(1920x1440) + YUV_420_888(4000x3000)
+    - [UseCase] Multi-purpose YUV stream with JPEG still capture: YUV_420_888(1920x1440) + JPEG(4000x3000)
+    - [UseCase] Multi-purpose YUV stream with YUV still capture: YUV_420_888(1920x1440) + YUV_420_888(4000x3000)
+    - [UseCase] YUV and JPEG concurrent still image capture (for testing): YUV_420_888(1920x1080) + JPEG(4000x3000)
+    - [UseCase] Preview, video record and JPEG video snapshot: PRIVATE(1920x1080) + PRIVATE(3840x2160) + JPEG(3840x2160)
+    - [UseCase] Preview, in-application video processing and JPEG video snapshot: PRIVATE(1920x1080) + YUV_420_888(3840x2160) + JPEG(3840x2160)
+    - [UseCase] Preview, in-application image processing, and JPEG still image capture: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + JPEG(4000x3000)
+    - CameraDeviceSetup probe (PRIV + JPEG + RAW_SENSOR): Supported (CameraDeviceSetup=true (1920x1080 + JPEG 4000x3000 + RAW 4000x3000))
+[Colour & Processing]
+  Colour Correction Modes  : TRANSFORM_MATRIX, FAST, HIGH_QUALITY
+  Aberration Modes         : OFF
+  Noise Reduction Modes    : OFF, FAST, HIGH_QUALITY
+  Edge Enhancement Modes   : OFF, FAST, HIGH_QUALITY
+  Tone-Map Modes           : CONTRAST_CURVE, FAST, HIGH_QUALITY
+  Tone-Map Max Curve Pts   : 65
+  Dynamic Range Profiles   : [Supported] STANDARD
+  Colour Space Profiles    : [Unsupported]
+    None
+  Request Keys (85)       : android.blackLevel.lock, android.colorCorrection.aberrationMode, android.colorCorrection.gains, android.colorCorrection.mode, android.colorCorrection.transform, android.control.aeAntibandingMode, android.control.aeExposureCompensation, android.control.aeLock, android.control.aeMode, android.control.aePrecaptureTrigger, android.control.aeRegions, android.control.aeTargetFpsRange, android.control.afMode, android.control.afRegions, android.control.afTrigger, android.control.awbLock, android.control.awbMode, android.control.captureIntent, android.control.effectMode, android.control.enableZsl, android.control.mode, android.control.postRawSensitivityBoost, android.control.sceneMode, android.control.videoStabilizationMode, android.control.zoomMethod, android.control.zoomRatio, android.distortionCorrection.mode, android.edge.mode, android.flash.mode, android.flash.strengthLevel, android.hotPixel.mode, android.jpeg.gpsLocation, android.jpeg.orientation, android.jpeg.quality, android.jpeg.thumbnailQuality, android.jpeg.thumbnailSize, android.lens.aperture, android.lens.filterDensity, android.lens.focalLength, android.lens.focusDistance, android.lens.opticalStabilizationMode, android.noiseReduction.mode, android.reprocess.effectiveExposureFactor, android.scaler.cropRegion, android.sensor.exposureTime, android.sensor.frameDuration, android.sensor.sensitivity, android.sensor.testPatternMode, android.shading.mode, android.statistics.faceDetectMode, android.statistics.hotPixelMapMode, android.statistics.lensShadingMapMode, android.tonemap.curve, android.tonemap.mode, com.google.internal.IsCameraApp1P, com.google.internal.OutputIntent, com.google.internal.ProcessingMode, com.google.internal.SensorBinningMode, com.google.internal.Video60to30FPSThermalThrottle, com.google.internal.VideoFpsThrottle, com.google.internal.hdrplus.displayP3Enabled, com.google.internal.proxyAeExposureCompensation, com.google.internal.proxyCameraId, com.google.internal.proxyCameraMirrorMode, com.google.internal.proxyCameraToken, com.google.internal.proxyGraphFailureReason, com.google.internal.proxyManualAwbControlFactors, com.google.internal.proxyManualAwbControlMode, com.google.internal.thermal_throttling, com.google.internal.videoTelephonyCallMode, com.google.pixel.experimental2016.3a.hybrid_ae_enable, com.google.pixel.experimental2017.request.disable_hdrplus, com.google.pixel.experimental2019.SensorModeFullFov, com.google.pixel.experimental2020.eisMode, com.google.pixel.experimental2021.captureStatus, com.google.pixel.experimental2021.computerVisionMode, com.google.pixel.experimental2021.dynamicProfilingEnabled, com.google.pixel.experimental2021.faceAuthUseCase, com.google.pixel.experimental2021.lookaheadEisMode, com.google.pixel.experimental2021.motionDeblur.enabled, com.google.pixel.experimental2022.sensorSyncMode, com.google.pixel.experimental2023.optimalMlOutputEnabled, com.google.pixel.experimental2024.IsCameraExtensions, com.google.pixel.experimental2024.isCameraLaunch, com.google.pixel.experimental2025.postProcZoom.targetZoomRatio
+  Result Keys (105)        : android.blackLevel.lock, android.colorCorrection.aberrationMode, android.colorCorrection.gains, android.colorCorrection.mode, android.colorCorrection.transform, android.control.aeAntibandingMode, android.control.aeExposureCompensation, android.control.aeLock, android.control.aeMode, android.control.aePrecaptureTrigger, android.control.aeRegions, android.control.aeState, android.control.aeTargetFpsRange, android.control.afMode, android.control.afRegions, android.control.afState, android.control.afTrigger, android.control.awbLock, android.control.awbMode, android.control.awbState, android.control.captureIntent, android.control.effectMode, android.control.enableZsl, android.control.mode, android.control.postRawSensitivityBoost, android.control.sceneMode, android.control.videoStabilizationMode, android.control.zoomMethod, android.control.zoomRatio, android.edge.mode, android.extension.nightModeIndicator, android.flash.mode, android.flash.state, android.flash.strengthLevel, android.hotPixel.mode, android.info.deviceType, android.jpeg.gpsLocation, android.jpeg.orientation, android.jpeg.quality, android.jpeg.thumbnailQuality, android.jpeg.thumbnailSize, android.lens.aperture, android.lens.distortion, android.lens.filterDensity, android.lens.focalLength, android.lens.focusDistance, android.lens.focusRange, android.lens.intrinsicCalibration, android.lens.opticalStabilizationMode, android.lens.poseRotation, android.lens.poseTranslation, android.lens.state, android.logicalMultiCamera.activePhysicalId, android.noiseReduction.mode, android.reprocess.effectiveExposureFactor, android.request.pipelineDepth, android.scaler.cropRegion, android.sensor.dynamicBlackLevel, android.sensor.dynamicWhiteLevel, android.sensor.exposureTime, android.sensor.frameDuration, android.sensor.greenSplit, android.sensor.neutralColorPoint, android.sensor.noiseProfile, android.sensor.rollingShutterSkew, android.sensor.sensitivity, android.sensor.testPatternMode, android.sensor.timestamp, android.shading.mode, android.statistics.faceDetectMode, android.statistics.faces, android.statistics.hotPixelMap, android.statistics.hotPixelMapMode, android.statistics.lensIntrinsicsSamples, android.statistics.lensShadingMapMode, android.statistics.oisSamples, android.statistics.sceneFlicker, android.tonemap.curve, android.tonemap.mode, com.google.internal.IsMetadataValid, com.google.internal.hdrplus.displayP3Enabled, com.google.internal.proxyCameraOrientation, com.google.internal.proxyGraphFailureReason, com.google.pixel.experimental2016.3a.hybrid_ae_enable, com.google.pixel.experimental2017.request.disable_hdrplus, com.google.pixel.experimental2018.faceLandmark.count, com.google.pixel.experimental2018.faceLandmark.depth, com.google.pixel.experimental2018.faceLandmark.ids, com.google.pixel.experimental2018.faceLandmark.xy, com.google.pixel.experimental2018.faceOrientation, com.google.pixel.experimental2018.faceSkipFrame, com.google.pixel.experimental2019.SensorModeFullFov, com.google.pixel.experimental2020.faceAttribute.count, com.google.pixel.experimental2020.faceAttribute.ids, com.google.pixel.experimental2020.faceAttribute.scores, com.google.pixel.experimental2020.faceAttribute.value, com.google.pixel.experimental2020.faceDetectionTimeStamp, com.google.pixel.experimental2021.computerVisionMode, com.google.pixel.experimental2021.dynamicProfilingEnabled, com.google.pixel.experimental2021.faceAuthUseCase, com.google.pixel.experimental2022.faceRectangleSkinArea, com.google.pixel.experimental2023.optimalMlOutputEnabled, com.google.pixel.experimental2025.postProcZoom.targetZoomRatio, com.google.pixel.experimental2025.sensorBinningFactor, com.google.pixel.faceAuth.faceAuthScalerCropRegion
+
+  --- PHYSICAL SUB-CAMERA ID: 2 (Parent Logical: 0) ---
+  [Identification]
+    Lens Facing              : BACK
+    Hardware Support Level   : FULL [Supported]
+    Available Capabilities   : BACKWARD_COMPATIBLE, BURST_CAPTURE, CONSTRAINED_HIGH_SPEED_VIDEO, MANUAL_POST_PROCESSING, MANUAL_SENSOR, RAW, READ_SENSOR_SETTINGS, STREAM_USE_CASE
+    Physical Camera IDs      : None
+    Sensor Orientation       : 90 deg
+    Active Array Size        : 4000x3000 [0, 0, 4000, 3000]
+    Pixel Array Size         : 4000x3000 (12.00 MP)
+    Sensor Physical Size     : 6.40 x 4.80 mm
+  [Manual Controls]
+    MANUAL_SENSOR            : Supported (Exposure & ISO ranges reported)
+    MANUAL_POST_PROCESSING   : Supported
+    READ_SENSOR_SETTINGS     : Supported
+    Exposure Time Range      : 56968 .. 16000002085 ns (57.0 us (1/17554 s) .. 16.00 s)
+    ISO Sensitivity Range    : 29 .. 7213
+    Max Analog Sensitivity   : 1849
+    Max Frame Duration       : 16000002085 ns
+    Frame Duration Range     : 16666666 .. 16000002085 ns (16.67 ms (~1/60 s) .. 16.00 s)
+    Minimum Focus Distance   : 20.00 D (5.0 cm)
+    Hyperfocal Distance      : 0.27 D (3.77 m)
+    Focus Calibration        : APPROXIMATE
+    AF Modes                 : OFF, AUTO, MACRO, CONTINUOUS_VIDEO, CONTINUOUS_PICTURE, EDOF
+    AE Modes                 : OFF, ON, ON_AUTO_FLASH, ON_ALWAYS_FLASH
+    AWB Modes                : OFF, AUTO, INCANDESCENT, FLUORESCENT, WARM_FLUORESCENT, DAYLIGHT, CLOUDY_DAYLIGHT, TWILIGHT, SHADE
+    AE Compensation Range    : [-24, 24]
+    AE Compensation Step     : 1/6 (0.167 EV), range [-4.00 .. +4.00 EV]
+    AE Lock Available        : Supported
+    AWB Lock Available       : Supported
+  [Lens & Stabilization]
+    Available Apertures      : f/1.7
+    Available Focal Lengths  : 4.53 mm
+    Optical Stabilization    : OFF, ON
+    Video Stabilization      : OFF, ON, PREVIEW_STABILIZATION
+    Lens Distortion          : LENS_DISTORTION: 0.1730767, -0.3440328, 0.25525713, 0.0, 0.0
+    Distortion Correction    : OFF, FAST
+    Intrinsic Calibration    : 2714.304, 2714.304, 1991.6426, 1502.3524, 0.0
+  [RAW Capabilities]
+    RAW_SENSOR Support       : Supported (3 RAW_SENSOR size(s) exposed)
+    RAW Formats Exposed      : RAW_SENSOR, RAW10
+    Maximum RAW Output Size  : 4000x3000 (12.00 MP)
+    RAW Output Resolutions   : 4000x3000, 4000x2256, 2000x1500
+    Color Filter Arrangement : GRBG
+    Sensor White Level       : 1023
+    DNG Capture Feasibility  : Requires runtime testing (RAW_SENSOR present, READ_SENSOR_SETTINGS present, CFA=GRBG; DngCreator requires TotalCaptureResult verification at runtime)
+    RAW + JPEG Simultaneous  : Supported (Present in SCALER_MANDATORY_STREAM_COMBINATIONS (runtime session test still recommended))
+  [JPEG & Preview Capabilities]
+    Max Preview Resolution   : 1920x1080 (Camera2 PREVIEW <=1080p bound; max PRIVATE is 4000x3000)
+    Max PRIVATE Resolution   : 4000x3000 (12.00 MP)
+    High-Res Capture         : Unsupported (No high-res or max-res streams exposed)
+    JPEG Resolutions (29)    : 4000x3000, 3840x2160, 4000x2000, 3264x2448, 3264x1836, 2560x1920, 2688x1512, 1920x1920, 2560x1280, 2048x1536, 1920x1440, 1920x1080, 1600x1200, 1920x960, 1792x1008, 1440x1080, 1344x1008, 1280x960, 1080x1080, 1280x720, 1024x768, 1024x576, 800x600, 720x480, 640x480, 640x360, 352x288, 320x240, 176x144
+    YUV_420_888 (29)         : 4000x3000, 3840x2160, 4000x2000, 3264x2448, 3264x1836, 2560x1920, 2688x1512, 1920x1920, 2560x1280, 2048x1536, 1920x1440, 1920x1080, 1600x1200, 1920x960, 1792x1008, 1440x1080, 1344x1008, 1280x960, 1080x1080, 1280x720, 1024x768, 1024x576, 800x600, 720x480, 640x480, 640x360, 352x288, 320x240, 176x144
+    PRIVATE (29)             : 4000x3000, 3840x2160, 4000x2000, 3264x2448, 3264x1836, 2560x1920, 2688x1512, 1920x1920, 2560x1280, 2048x1536, 1920x1440, 1920x1080, 1600x1200, 1920x960, 1792x1008, 1440x1080, 1344x1008, 1280x960, 1080x1080, 1280x720, 1024x768, 1024x576, 800x600, 720x480, 640x480, 640x360, 352x288, 320x240, 176x144
+    Other Output Formats     : FORMAT_0x1003
+    Stream Combinations (66) :
+      - [Mandatory] Simple preview, GPU video processing, or no-preview video recording: PRIVATE(4000x3000)
+      - [Mandatory] No-viewfinder still image capture: JPEG(4000x3000)
+      - [Mandatory] In-application video/image processing: YUV_420_888(4000x3000)
+      - [Mandatory] Standard still imaging: PRIVATE(1920x1080) + JPEG(4000x3000)
+      - [Mandatory] In-app processing plus still capture: YUV_420_888(1920x1080) + JPEG(4000x3000)
+      - [Mandatory] Standard recording: PRIVATE(1920x1080) + PRIVATE(1920x1080)
+      - [Mandatory] Preview plus in-app processing: PRIVATE(1920x1080) + YUV_420_888(1920x1080)
+      - [Mandatory] Still capture plus in-app processing: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + JPEG(4000x3000)
+      - [Mandatory] High-resolution video recording with preview: PRIVATE(1920x1080) + PRIVATE(1920x1080)
+      - [Mandatory] High-resolution in-app video processing with preview: PRIVATE(1920x1080) + YUV_420_888(1920x1080)
+      - [Mandatory] Two-input in-app video processing: YUV_420_888(1920x1080) + YUV_420_888(1920x1080)
+      - [Mandatory] High-resolution recording with video snapshot: PRIVATE(1920x1080) + PRIVATE(1920x1080) + JPEG(1920x1080)
+      - [Mandatory] High-resolution in-app processing with video snapshot: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + JPEG(1920x1080)
+      - [Mandatory] Two-input in-app processing with still capture: YUV_420_888(1920x1080) + YUV_420_888(1920x1080) + JPEG(4000x3000)
+      - [Mandatory] Maximum-resolution GPU processing with preview: PRIVATE(1920x1080) + PRIVATE(4000x3000)
+      - [Mandatory] Maximum-resolution in-app processing with preview: PRIVATE(1920x1080) + YUV_420_888(4000x3000)
+      - [Mandatory] Maximum-resolution two-input in-app processsing: YUV_420_888(1920x1080) + YUV_420_888(4000x3000)
+      - [Mandatory] Maximum-resolution GPU processing with preview: PRIVATE(4000x3000) + PRIVATE(4000x3000)
+      - [Mandatory] Maximum-resolution in-app processing with preview: PRIVATE(4000x3000) + YUV_420_888(4000x3000)
+      - [Mandatory] Maximum-resolution two-input in-app processing: YUV_420_888(4000x3000) + YUV_420_888(4000x3000)
+      - [Mandatory] Video recording with maximum-size video snapshot: PRIVATE(1920x1080) + PRIVATE(1920x1080) + JPEG(4000x3000)
+      - [Mandatory] Standard video recording plus maximum-resolution in-app processing: YUV_420_888(640x480) + PRIVATE(1920x1080) + YUV_420_888(4000x3000)
+      - [Mandatory] Preview plus two-input maximum-resolution in-app processing: YUV_420_888(640x480) + YUV_420_888(1920x1080) + YUV_420_888(4000x3000)
+      - [Mandatory] No-preview DNG capture: RAW_SENSOR(4000x3000)
+      - [Mandatory] Standard DNG capture: PRIVATE(1920x1080) + RAW_SENSOR(4000x3000)
+      - [Mandatory] In-app processing plus DNG capture: YUV_420_888(1920x1080) + RAW_SENSOR(4000x3000)
+      - [Mandatory] Video recording with DNG capture: PRIVATE(1920x1080) + PRIVATE(1920x1080) + RAW_SENSOR(4000x3000)
+      - [Mandatory] Preview with in-app processing and DNG capture: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + RAW_SENSOR(4000x3000)
+      - [Mandatory] Two-input in-app processing plus DNG capture: YUV_420_888(1920x1080) + YUV_420_888(1920x1080) + RAW_SENSOR(4000x3000)
+      - [Mandatory] Still capture with simultaneous JPEG and DNG: PRIVATE(1920x1080) + JPEG(4000x3000) + RAW_SENSOR(4000x3000)
+      - [Mandatory] In-app processing with simultaneous JPEG and DNG: YUV_420_888(1920x1080) + JPEG(4000x3000) + RAW_SENSOR(4000x3000)
+      - [PreviewStab] Stabilized preview, GPU video processing, or no-preview stabilized recording: PRIVATE(1920x1440)
+      - [PreviewStab] Stabilized preview, GPU video processing, or no-preview stabilized recording: YUV_420_888(1920x1440)
+      - [PreviewStab] Standard JPEG still imaging with stabilized preview: JPEG(4000x3000) + PRIVATE(1920x1440)
+      - [PreviewStab] Standard YUV still imaging with stabilized preview: YUV_420_888(4000x3000) + PRIVATE(1920x1440)
+      - [PreviewStab] Standard YUV still imaging with stabilized in-app image processing stream: YUV_420_888(4000x3000) + YUV_420_888(1920x1440)
+      - [PreviewStab] Standard JPEG still imaging with stabilized in-app image processing stream: JPEG(4000x3000) + YUV_420_888(1920x1440)
+      - [PreviewStab] High-resolution video recording with preview both streams stabilized: PRIVATE(1920x1440) + PRIVATE(1920x1080)
+      - [PreviewStab] High-resolution video recording with preview both streams stabilized: PRIVATE(1920x1440) + YUV_420_888(1920x1080)
+      - [PreviewStab] High-resolution video recording with preview both streams stabilized: YUV_420_888(1920x1440) + YUV_420_888(1920x1080)
+      - [PreviewStab] High-resolution video recording with preview both streams stabilized: YUV_420_888(1920x1440) + PRIVATE(1920x1080)
+      - [UseCase] Simple preview: PRIVATE(1920x1080)
+      - [UseCase] Simple in-application image processing: YUV_420_888(1920x1080)
+      - [UseCase] Simple video recording: PRIVATE(1920x1080)
+      - [UseCase] Simple in-application video processing: YUV_420_888(1920x1080)
+      - [UseCase] Simple JPEG still capture: JPEG(4000x3000)
+      - [UseCase] Simple YUV still capture: YUV_420_888(4000x3000)
+      - [UseCase] Multi-purpose stream for preview, video and still capture: PRIVATE(1920x1440)
+      - [UseCase] Multi-purpose YUV stream for preview, video and still capture: YUV_420_888(1920x1440)
+      - [UseCase] Simple video call: PRIVATE(1920x1440)
+      - [UseCase] Simple YUV video call: YUV_420_888(1920x1440)
+      - [UseCase] Preview with JPEG still image capture: PRIVATE(1920x1080) + JPEG(4000x3000)
+      - [UseCase] Preview with YUV still image capture: PRIVATE(1920x1080) + YUV_420_888(4000x3000)
+      - [UseCase] Preview with video recording: PRIVATE(1920x1080) + PRIVATE(1920x1080)
+      - [UseCase] Preview with in-application video processing: PRIVATE(1920x1080) + YUV_420_888(1920x1080)
+      - [UseCase] Preview with in-application image processing: PRIVATE(1920x1080) + YUV_420_888(1920x1080)
+      - [UseCase] Preview with video call: PRIVATE(1920x1080) + PRIVATE(1920x1440)
+      - [UseCase] Preview with YUV video call: PRIVATE(1920x1080) + YUV_420_888(1920x1440)
+      - [UseCase] Multi-purpose stream with JPEG still capture: PRIVATE(1920x1440) + JPEG(4000x3000)
+      - [UseCase] Multi-purpose stream with YUV still capture: PRIVATE(1920x1440) + YUV_420_888(4000x3000)
+      - [UseCase] Multi-purpose YUV stream with JPEG still capture: YUV_420_888(1920x1440) + JPEG(4000x3000)
+      - [UseCase] Multi-purpose YUV stream with YUV still capture: YUV_420_888(1920x1440) + YUV_420_888(4000x3000)
+      - [UseCase] YUV and JPEG concurrent still image capture (for testing): YUV_420_888(1920x1080) + JPEG(4000x3000)
+      - [UseCase] Preview, video record and JPEG video snapshot: PRIVATE(1920x1080) + PRIVATE(1920x1080) + JPEG(1920x1080)
+      - [UseCase] Preview, in-application video processing and JPEG video snapshot: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + JPEG(1920x1080)
+      - [UseCase] Preview, in-application image processing, and JPEG still image capture: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + JPEG(4000x3000)
+  [Colour & Processing]
+    Colour Correction Modes  : TRANSFORM_MATRIX, FAST, HIGH_QUALITY
+    Aberration Modes         : OFF
+    Noise Reduction Modes    : OFF, FAST, HIGH_QUALITY
+    Edge Enhancement Modes   : OFF, FAST, HIGH_QUALITY
+    Tone-Map Modes           : CONTRAST_CURVE, FAST, HIGH_QUALITY
+    Tone-Map Max Curve Pts   : 65
+    Dynamic Range Profiles   : [Supported] STANDARD
+    Colour Space Profiles    : [Unsupported]
+      None
+    Request Keys (85)       : android.blackLevel.lock, android.colorCorrection.aberrationMode, android.colorCorrection.gains, android.colorCorrection.mode, android.colorCorrection.transform, android.control.aeAntibandingMode, android.control.aeExposureCompensation, android.control.aeLock, android.control.aeMode, android.control.aePrecaptureTrigger, android.control.aeRegions, android.control.aeTargetFpsRange, android.control.afMode, android.control.afRegions, android.control.afTrigger, android.control.awbLock, android.control.awbMode, android.control.captureIntent, android.control.effectMode, android.control.enableZsl, android.control.mode, android.control.postRawSensitivityBoost, android.control.sceneMode, android.control.videoStabilizationMode, android.control.zoomMethod, android.control.zoomRatio, android.distortionCorrection.mode, android.edge.mode, android.flash.mode, android.flash.strengthLevel, android.hotPixel.mode, android.jpeg.gpsLocation, android.jpeg.orientation, android.jpeg.quality, android.jpeg.thumbnailQuality, android.jpeg.thumbnailSize, android.lens.aperture, android.lens.filterDensity, android.lens.focalLength, android.lens.focusDistance, android.lens.opticalStabilizationMode, android.noiseReduction.mode, android.reprocess.effectiveExposureFactor, android.scaler.cropRegion, android.sensor.exposureTime, android.sensor.frameDuration, android.sensor.sensitivity, android.sensor.testPatternMode, android.shading.mode, android.statistics.faceDetectMode, android.statistics.hotPixelMapMode, android.statistics.lensShadingMapMode, android.tonemap.curve, android.tonemap.mode, com.google.internal.IsCameraApp1P, com.google.internal.OutputIntent, com.google.internal.ProcessingMode, com.google.internal.SensorBinningMode, com.google.internal.Video60to30FPSThermalThrottle, com.google.internal.VideoFpsThrottle, com.google.internal.hdrplus.displayP3Enabled, com.google.internal.proxyAeExposureCompensation, com.google.internal.proxyCameraId, com.google.internal.proxyCameraMirrorMode, com.google.internal.proxyCameraToken, com.google.internal.proxyGraphFailureReason, com.google.internal.proxyManualAwbControlFactors, com.google.internal.proxyManualAwbControlMode, com.google.internal.thermal_throttling, com.google.internal.videoTelephonyCallMode, com.google.pixel.experimental2016.3a.hybrid_ae_enable, com.google.pixel.experimental2017.request.disable_hdrplus, com.google.pixel.experimental2019.SensorModeFullFov, com.google.pixel.experimental2020.eisMode, com.google.pixel.experimental2021.captureStatus, com.google.pixel.experimental2021.computerVisionMode, com.google.pixel.experimental2021.dynamicProfilingEnabled, com.google.pixel.experimental2021.faceAuthUseCase, com.google.pixel.experimental2021.lookaheadEisMode, com.google.pixel.experimental2021.motionDeblur.enabled, com.google.pixel.experimental2022.sensorSyncMode, com.google.pixel.experimental2023.optimalMlOutputEnabled, com.google.pixel.experimental2024.IsCameraExtensions, com.google.pixel.experimental2024.isCameraLaunch, com.google.pixel.experimental2025.postProcZoom.targetZoomRatio
+    Result Keys (104)        : android.blackLevel.lock, android.colorCorrection.aberrationMode, android.colorCorrection.gains, android.colorCorrection.mode, android.colorCorrection.transform, android.control.aeAntibandingMode, android.control.aeExposureCompensation, android.control.aeLock, android.control.aeMode, android.control.aePrecaptureTrigger, android.control.aeRegions, android.control.aeState, android.control.aeTargetFpsRange, android.control.afMode, android.control.afRegions, android.control.afState, android.control.afTrigger, android.control.awbLock, android.control.awbMode, android.control.awbState, android.control.captureIntent, android.control.effectMode, android.control.enableZsl, android.control.mode, android.control.postRawSensitivityBoost, android.control.sceneMode, android.control.videoStabilizationMode, android.control.zoomMethod, android.control.zoomRatio, android.edge.mode, android.extension.nightModeIndicator, android.flash.mode, android.flash.state, android.flash.strengthLevel, android.hotPixel.mode, android.info.deviceType, android.jpeg.gpsLocation, android.jpeg.orientation, android.jpeg.quality, android.jpeg.thumbnailQuality, android.jpeg.thumbnailSize, android.lens.aperture, android.lens.distortion, android.lens.filterDensity, android.lens.focalLength, android.lens.focusDistance, android.lens.focusRange, android.lens.intrinsicCalibration, android.lens.opticalStabilizationMode, android.lens.poseRotation, android.lens.poseTranslation, android.lens.state, android.noiseReduction.mode, android.reprocess.effectiveExposureFactor, android.request.pipelineDepth, android.scaler.cropRegion, android.sensor.dynamicBlackLevel, android.sensor.dynamicWhiteLevel, android.sensor.exposureTime, android.sensor.frameDuration, android.sensor.greenSplit, android.sensor.neutralColorPoint, android.sensor.noiseProfile, android.sensor.rollingShutterSkew, android.sensor.sensitivity, android.sensor.testPatternMode, android.sensor.timestamp, android.shading.mode, android.statistics.faceDetectMode, android.statistics.faces, android.statistics.hotPixelMap, android.statistics.hotPixelMapMode, android.statistics.lensIntrinsicsSamples, android.statistics.lensShadingMapMode, android.statistics.oisSamples, android.statistics.sceneFlicker, android.tonemap.curve, android.tonemap.mode, com.google.internal.IsMetadataValid, com.google.internal.hdrplus.displayP3Enabled, com.google.internal.proxyCameraOrientation, com.google.internal.proxyGraphFailureReason, com.google.pixel.experimental2016.3a.hybrid_ae_enable, com.google.pixel.experimental2017.request.disable_hdrplus, com.google.pixel.experimental2018.faceLandmark.count, com.google.pixel.experimental2018.faceLandmark.depth, com.google.pixel.experimental2018.faceLandmark.ids, com.google.pixel.experimental2018.faceLandmark.xy, com.google.pixel.experimental2018.faceOrientation, com.google.pixel.experimental2018.faceSkipFrame, com.google.pixel.experimental2019.SensorModeFullFov, com.google.pixel.experimental2020.faceAttribute.count, com.google.pixel.experimental2020.faceAttribute.ids, com.google.pixel.experimental2020.faceAttribute.scores, com.google.pixel.experimental2020.faceAttribute.value, com.google.pixel.experimental2020.faceDetectionTimeStamp, com.google.pixel.experimental2021.computerVisionMode, com.google.pixel.experimental2021.dynamicProfilingEnabled, com.google.pixel.experimental2021.faceAuthUseCase, com.google.pixel.experimental2022.faceRectangleSkinArea, com.google.pixel.experimental2023.optimalMlOutputEnabled, com.google.pixel.experimental2025.postProcZoom.targetZoomRatio, com.google.pixel.experimental2025.sensorBinningFactor, com.google.pixel.faceAuth.faceAuthScalerCropRegion
+  [Limitations on Camera 2]
+    - Physical sub-camera of logical camera 0; direct opening or independent stream support depends on HAL logical-camera rules.
+
+  --- PHYSICAL SUB-CAMERA ID: 3 (Parent Logical: 0) ---
+  [Identification]
+    Lens Facing              : BACK
+    Hardware Support Level   : FULL [Supported]
+    Available Capabilities   : BACKWARD_COMPATIBLE, BURST_CAPTURE, CONSTRAINED_HIGH_SPEED_VIDEO, MANUAL_POST_PROCESSING, MANUAL_SENSOR, RAW, READ_SENSOR_SETTINGS, STREAM_USE_CASE
+    Physical Camera IDs      : None
+    Sensor Orientation       : 90 deg
+    Active Array Size        : 4208x3120 [0, 0, 4208, 3120]
+    Pixel Array Size         : 4208x3120 (13.13 MP)
+    Sensor Physical Size     : 4.71 x 3.49 mm
+  [Manual Controls]
+    MANUAL_SENSOR            : Supported (Exposure & ISO ranges reported)
+    MANUAL_POST_PROCESSING   : Supported
+    READ_SENSOR_SETTINGS     : Supported
+    Exposure Time Range      : 12428 .. 16000001544 ns (12.4 us (1/80463 s) .. 16.00 s)
+    ISO Sensitivity Range    : 53 .. 5079
+    Max Analog Sensitivity   : 846
+    Max Frame Duration       : 16000001544 ns
+    Frame Duration Range     : 16666666 .. 16000001544 ns (16.67 ms (~1/60 s) .. 16.00 s)
+    Minimum Focus Distance   : 0.00 D (Fixed / infinity)
+    Hyperfocal Distance      : 0.00 D (Fixed / infinity)
+    Focus Calibration        : APPROXIMATE
+    AF Modes                 : OFF
+    AE Modes                 : OFF, ON, ON_AUTO_FLASH, ON_ALWAYS_FLASH
+    AWB Modes                : OFF, AUTO, INCANDESCENT, FLUORESCENT, WARM_FLUORESCENT, DAYLIGHT, CLOUDY_DAYLIGHT, TWILIGHT, SHADE
+    AE Compensation Range    : [-24, 24]
+    AE Compensation Step     : 1/6 (0.167 EV), range [-4.00 .. +4.00 EV]
+    AE Lock Available        : Supported
+    AWB Lock Available       : Supported
+  [Lens & Stabilization]
+    Available Apertures      : f/2.2
+    Available Focal Lengths  : 1.854 mm
+    Optical Stabilization    : OFF
+    Video Stabilization      : OFF, ON, PREVIEW_STABILIZATION
+    Lens Distortion          : LENS_DISTORTION: 0.02099539, -0.030299885, 0.013103961, 5.6221924E-4, 2.2985076E-4
+    Distortion Correction    : OFF, FAST
+    Intrinsic Calibration    : 1643.8435, 1643.8435, 2103.2646, 1552.5687, 0.0
+  [RAW Capabilities]
+    RAW_SENSOR Support       : Supported (2 RAW_SENSOR size(s) exposed)
+    RAW Formats Exposed      : RAW_SENSOR, RAW10
+    Maximum RAW Output Size  : 4208x3120 (13.13 MP)
+    RAW Output Resolutions   : 4208x3120, 2104x1560
+    Color Filter Arrangement : RGGB
+    Sensor White Level       : 1023
+    DNG Capture Feasibility  : Requires runtime testing (RAW_SENSOR present, READ_SENSOR_SETTINGS present, CFA=RGGB; DngCreator requires TotalCaptureResult verification at runtime)
+    RAW + JPEG Simultaneous  : Supported (Present in SCALER_MANDATORY_STREAM_COMBINATIONS (runtime session test still recommended))
+  [JPEG & Preview Capabilities]
+    Max Preview Resolution   : 1920x1080 (Camera2 PREVIEW <=1080p bound; max PRIVATE is 4208x3120)
+    Max PRIVATE Resolution   : 4208x3120 (13.13 MP)
+    High-Res Capture         : Unsupported (No high-res or max-res streams exposed)
+    JPEG Resolutions (32)    : 4208x3120, 4032x3024, 4000x3000, 4032x2268, 3840x2160, 4000x2000, 3264x2448, 3264x1836, 2560x1920, 2688x1512, 1920x1920, 2560x1280, 2048x1536, 1920x1440, 1920x1080, 1600x1200, 1920x960, 1792x1008, 1440x1080, 1344x1008, 1280x960, 1080x1080, 1280x720, 1024x768, 1024x576, 800x600, 720x480, 640x480, 640x360, 352x288, 320x240, 176x144
+    YUV_420_888 (32)         : 4208x3120, 4032x3024, 4000x3000, 4032x2268, 3840x2160, 4000x2000, 3264x2448, 3264x1836, 2560x1920, 2688x1512, 1920x1920, 2560x1280, 2048x1536, 1920x1440, 1920x1080, 1600x1200, 1920x960, 1792x1008, 1440x1080, 1344x1008, 1280x960, 1080x1080, 1280x720, 1024x768, 1024x576, 800x600, 720x480, 640x480, 640x360, 352x288, 320x240, 176x144
+    PRIVATE (32)             : 4208x3120, 4032x3024, 4000x3000, 4032x2268, 3840x2160, 4000x2000, 3264x2448, 3264x1836, 2560x1920, 2688x1512, 1920x1920, 2560x1280, 2048x1536, 1920x1440, 1920x1080, 1600x1200, 1920x960, 1792x1008, 1440x1080, 1344x1008, 1280x960, 1080x1080, 1280x720, 1024x768, 1024x576, 800x600, 720x480, 640x480, 640x360, 352x288, 320x240, 176x144
+    Stream Combinations (66) :
+      - [Mandatory] Simple preview, GPU video processing, or no-preview video recording: PRIVATE(4208x3120)
+      - [Mandatory] No-viewfinder still image capture: JPEG(4208x3120)
+      - [Mandatory] In-application video/image processing: YUV_420_888(4208x3120)
+      - [Mandatory] Standard still imaging: PRIVATE(1920x1080) + JPEG(4208x3120)
+      - [Mandatory] In-app processing plus still capture: YUV_420_888(1920x1080) + JPEG(4208x3120)
+      - [Mandatory] Standard recording: PRIVATE(1920x1080) + PRIVATE(1920x1080)
+      - [Mandatory] Preview plus in-app processing: PRIVATE(1920x1080) + YUV_420_888(1920x1080)
+      - [Mandatory] Still capture plus in-app processing: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + JPEG(4208x3120)
+      - [Mandatory] High-resolution video recording with preview: PRIVATE(1920x1080) + PRIVATE(1920x1080)
+      - [Mandatory] High-resolution in-app video processing with preview: PRIVATE(1920x1080) + YUV_420_888(1920x1080)
+      - [Mandatory] Two-input in-app video processing: YUV_420_888(1920x1080) + YUV_420_888(1920x1080)
+      - [Mandatory] High-resolution recording with video snapshot: PRIVATE(1920x1080) + PRIVATE(1920x1080) + JPEG(1920x1080)
+      - [Mandatory] High-resolution in-app processing with video snapshot: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + JPEG(1920x1080)
+      - [Mandatory] Two-input in-app processing with still capture: YUV_420_888(1920x1080) + YUV_420_888(1920x1080) + JPEG(4208x3120)
+      - [Mandatory] Maximum-resolution GPU processing with preview: PRIVATE(1920x1080) + PRIVATE(4208x3120)
+      - [Mandatory] Maximum-resolution in-app processing with preview: PRIVATE(1920x1080) + YUV_420_888(4208x3120)
+      - [Mandatory] Maximum-resolution two-input in-app processsing: YUV_420_888(1920x1080) + YUV_420_888(4208x3120)
+      - [Mandatory] Maximum-resolution GPU processing with preview: PRIVATE(4208x3120) + PRIVATE(4208x3120)
+      - [Mandatory] Maximum-resolution in-app processing with preview: PRIVATE(4208x3120) + YUV_420_888(4208x3120)
+      - [Mandatory] Maximum-resolution two-input in-app processing: YUV_420_888(4208x3120) + YUV_420_888(4208x3120)
+      - [Mandatory] Video recording with maximum-size video snapshot: PRIVATE(1920x1080) + PRIVATE(1920x1080) + JPEG(4208x3120)
+      - [Mandatory] Standard video recording plus maximum-resolution in-app processing: YUV_420_888(640x480) + PRIVATE(1920x1080) + YUV_420_888(4208x3120)
+      - [Mandatory] Preview plus two-input maximum-resolution in-app processing: YUV_420_888(640x480) + YUV_420_888(1920x1080) + YUV_420_888(4208x3120)
+      - [Mandatory] No-preview DNG capture: RAW_SENSOR(4208x3120)
+      - [Mandatory] Standard DNG capture: PRIVATE(1920x1080) + RAW_SENSOR(4208x3120)
+      - [Mandatory] In-app processing plus DNG capture: YUV_420_888(1920x1080) + RAW_SENSOR(4208x3120)
+      - [Mandatory] Video recording with DNG capture: PRIVATE(1920x1080) + PRIVATE(1920x1080) + RAW_SENSOR(4208x3120)
+      - [Mandatory] Preview with in-app processing and DNG capture: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + RAW_SENSOR(4208x3120)
+      - [Mandatory] Two-input in-app processing plus DNG capture: YUV_420_888(1920x1080) + YUV_420_888(1920x1080) + RAW_SENSOR(4208x3120)
+      - [Mandatory] Still capture with simultaneous JPEG and DNG: PRIVATE(1920x1080) + JPEG(4208x3120) + RAW_SENSOR(4208x3120)
+      - [Mandatory] In-app processing with simultaneous JPEG and DNG: YUV_420_888(1920x1080) + JPEG(4208x3120) + RAW_SENSOR(4208x3120)
+      - [PreviewStab] Stabilized preview, GPU video processing, or no-preview stabilized recording: PRIVATE(1920x1440)
+      - [PreviewStab] Stabilized preview, GPU video processing, or no-preview stabilized recording: YUV_420_888(1920x1440)
+      - [PreviewStab] Standard JPEG still imaging with stabilized preview: JPEG(4208x3120) + PRIVATE(1920x1440)
+      - [PreviewStab] Standard YUV still imaging with stabilized preview: YUV_420_888(4208x3120) + PRIVATE(1920x1440)
+      - [PreviewStab] Standard YUV still imaging with stabilized in-app image processing stream: YUV_420_888(4208x3120) + YUV_420_888(1920x1440)
+      - [PreviewStab] Standard JPEG still imaging with stabilized in-app image processing stream: JPEG(4208x3120) + YUV_420_888(1920x1440)
+      - [PreviewStab] High-resolution video recording with preview both streams stabilized: PRIVATE(1920x1440) + PRIVATE(1920x1080)
+      - [PreviewStab] High-resolution video recording with preview both streams stabilized: PRIVATE(1920x1440) + YUV_420_888(1920x1080)
+      - [PreviewStab] High-resolution video recording with preview both streams stabilized: YUV_420_888(1920x1440) + YUV_420_888(1920x1080)
+      - [PreviewStab] High-resolution video recording with preview both streams stabilized: YUV_420_888(1920x1440) + PRIVATE(1920x1080)
+      - [UseCase] Simple preview: PRIVATE(1920x1080)
+      - [UseCase] Simple in-application image processing: YUV_420_888(1920x1080)
+      - [UseCase] Simple video recording: PRIVATE(1920x1080)
+      - [UseCase] Simple in-application video processing: YUV_420_888(1920x1080)
+      - [UseCase] Simple JPEG still capture: JPEG(4208x3120)
+      - [UseCase] Simple YUV still capture: YUV_420_888(4208x3120)
+      - [UseCase] Multi-purpose stream for preview, video and still capture: PRIVATE(1920x1440)
+      - [UseCase] Multi-purpose YUV stream for preview, video and still capture: YUV_420_888(1920x1440)
+      - [UseCase] Simple video call: PRIVATE(1920x1440)
+      - [UseCase] Simple YUV video call: YUV_420_888(1920x1440)
+      - [UseCase] Preview with JPEG still image capture: PRIVATE(1920x1080) + JPEG(4208x3120)
+      - [UseCase] Preview with YUV still image capture: PRIVATE(1920x1080) + YUV_420_888(4208x3120)
+      - [UseCase] Preview with video recording: PRIVATE(1920x1080) + PRIVATE(1920x1080)
+      - [UseCase] Preview with in-application video processing: PRIVATE(1920x1080) + YUV_420_888(1920x1080)
+      - [UseCase] Preview with in-application image processing: PRIVATE(1920x1080) + YUV_420_888(1920x1080)
+      - [UseCase] Preview with video call: PRIVATE(1920x1080) + PRIVATE(1920x1440)
+      - [UseCase] Preview with YUV video call: PRIVATE(1920x1080) + YUV_420_888(1920x1440)
+      - [UseCase] Multi-purpose stream with JPEG still capture: PRIVATE(1920x1440) + JPEG(4208x3120)
+      - [UseCase] Multi-purpose stream with YUV still capture: PRIVATE(1920x1440) + YUV_420_888(4208x3120)
+      - [UseCase] Multi-purpose YUV stream with JPEG still capture: YUV_420_888(1920x1440) + JPEG(4208x3120)
+      - [UseCase] Multi-purpose YUV stream with YUV still capture: YUV_420_888(1920x1440) + YUV_420_888(4208x3120)
+      - [UseCase] YUV and JPEG concurrent still image capture (for testing): YUV_420_888(1920x1080) + JPEG(4208x3120)
+      - [UseCase] Preview, video record and JPEG video snapshot: PRIVATE(1920x1080) + PRIVATE(1920x1080) + JPEG(1920x1080)
+      - [UseCase] Preview, in-application video processing and JPEG video snapshot: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + JPEG(1920x1080)
+      - [UseCase] Preview, in-application image processing, and JPEG still image capture: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + JPEG(4208x3120)
+  [Colour & Processing]
+    Colour Correction Modes  : TRANSFORM_MATRIX, FAST, HIGH_QUALITY
+    Aberration Modes         : OFF
+    Noise Reduction Modes    : OFF, FAST, HIGH_QUALITY
+    Edge Enhancement Modes   : OFF, FAST, HIGH_QUALITY
+    Tone-Map Modes           : CONTRAST_CURVE, FAST, HIGH_QUALITY
+    Tone-Map Max Curve Pts   : 65
+    Dynamic Range Profiles   : [Supported] STANDARD
+    Colour Space Profiles    : [Unsupported]
+      None
+    Request Keys (84)       : android.blackLevel.lock, android.colorCorrection.aberrationMode, android.colorCorrection.gains, android.colorCorrection.mode, android.colorCorrection.transform, android.control.aeAntibandingMode, android.control.aeExposureCompensation, android.control.aeLock, android.control.aeMode, android.control.aePrecaptureTrigger, android.control.aeRegions, android.control.aeTargetFpsRange, android.control.afMode, android.control.afTrigger, android.control.awbLock, android.control.awbMode, android.control.captureIntent, android.control.effectMode, android.control.enableZsl, android.control.mode, android.control.postRawSensitivityBoost, android.control.sceneMode, android.control.videoStabilizationMode, android.control.zoomMethod, android.control.zoomRatio, android.distortionCorrection.mode, android.edge.mode, android.flash.mode, android.flash.strengthLevel, android.hotPixel.mode, android.jpeg.gpsLocation, android.jpeg.orientation, android.jpeg.quality, android.jpeg.thumbnailQuality, android.jpeg.thumbnailSize, android.lens.aperture, android.lens.filterDensity, android.lens.focalLength, android.lens.focusDistance, android.lens.opticalStabilizationMode, android.noiseReduction.mode, android.reprocess.effectiveExposureFactor, android.scaler.cropRegion, android.sensor.exposureTime, android.sensor.frameDuration, android.sensor.sensitivity, android.sensor.testPatternMode, android.shading.mode, android.statistics.faceDetectMode, android.statistics.hotPixelMapMode, android.statistics.lensShadingMapMode, android.tonemap.curve, android.tonemap.mode, com.google.internal.IsCameraApp1P, com.google.internal.OutputIntent, com.google.internal.ProcessingMode, com.google.internal.SensorBinningMode, com.google.internal.Video60to30FPSThermalThrottle, com.google.internal.VideoFpsThrottle, com.google.internal.hdrplus.displayP3Enabled, com.google.internal.proxyAeExposureCompensation, com.google.internal.proxyCameraId, com.google.internal.proxyCameraMirrorMode, com.google.internal.proxyCameraToken, com.google.internal.proxyGraphFailureReason, com.google.internal.proxyManualAwbControlFactors, com.google.internal.proxyManualAwbControlMode, com.google.internal.thermal_throttling, com.google.internal.videoTelephonyCallMode, com.google.pixel.experimental2016.3a.hybrid_ae_enable, com.google.pixel.experimental2017.request.disable_hdrplus, com.google.pixel.experimental2019.SensorModeFullFov, com.google.pixel.experimental2020.eisMode, com.google.pixel.experimental2021.captureStatus, com.google.pixel.experimental2021.computerVisionMode, com.google.pixel.experimental2021.dynamicProfilingEnabled, com.google.pixel.experimental2021.faceAuthUseCase, com.google.pixel.experimental2021.lookaheadEisMode, com.google.pixel.experimental2021.motionDeblur.enabled, com.google.pixel.experimental2022.sensorSyncMode, com.google.pixel.experimental2023.optimalMlOutputEnabled, com.google.pixel.experimental2024.IsCameraExtensions, com.google.pixel.experimental2024.isCameraLaunch, com.google.pixel.experimental2025.postProcZoom.targetZoomRatio
+    Result Keys (103)        : android.blackLevel.lock, android.colorCorrection.aberrationMode, android.colorCorrection.gains, android.colorCorrection.mode, android.colorCorrection.transform, android.control.aeAntibandingMode, android.control.aeExposureCompensation, android.control.aeLock, android.control.aeMode, android.control.aePrecaptureTrigger, android.control.aeRegions, android.control.aeState, android.control.aeTargetFpsRange, android.control.afMode, android.control.afState, android.control.afTrigger, android.control.awbLock, android.control.awbMode, android.control.awbState, android.control.captureIntent, android.control.effectMode, android.control.enableZsl, android.control.mode, android.control.postRawSensitivityBoost, android.control.sceneMode, android.control.videoStabilizationMode, android.control.zoomMethod, android.control.zoomRatio, android.edge.mode, android.extension.nightModeIndicator, android.flash.mode, android.flash.state, android.flash.strengthLevel, android.hotPixel.mode, android.info.deviceType, android.jpeg.gpsLocation, android.jpeg.orientation, android.jpeg.quality, android.jpeg.thumbnailQuality, android.jpeg.thumbnailSize, android.lens.aperture, android.lens.distortion, android.lens.filterDensity, android.lens.focalLength, android.lens.focusDistance, android.lens.focusRange, android.lens.intrinsicCalibration, android.lens.opticalStabilizationMode, android.lens.poseRotation, android.lens.poseTranslation, android.lens.state, android.noiseReduction.mode, android.reprocess.effectiveExposureFactor, android.request.pipelineDepth, android.scaler.cropRegion, android.sensor.dynamicBlackLevel, android.sensor.dynamicWhiteLevel, android.sensor.exposureTime, android.sensor.frameDuration, android.sensor.greenSplit, android.sensor.neutralColorPoint, android.sensor.noiseProfile, android.sensor.rollingShutterSkew, android.sensor.sensitivity, android.sensor.testPatternMode, android.sensor.timestamp, android.shading.mode, android.statistics.faceDetectMode, android.statistics.faces, android.statistics.hotPixelMap, android.statistics.hotPixelMapMode, android.statistics.lensIntrinsicsSamples, android.statistics.lensShadingMapMode, android.statistics.oisSamples, android.statistics.sceneFlicker, android.tonemap.curve, android.tonemap.mode, com.google.internal.IsMetadataValid, com.google.internal.hdrplus.displayP3Enabled, com.google.internal.proxyCameraOrientation, com.google.internal.proxyGraphFailureReason, com.google.pixel.experimental2016.3a.hybrid_ae_enable, com.google.pixel.experimental2017.request.disable_hdrplus, com.google.pixel.experimental2018.faceLandmark.count, com.google.pixel.experimental2018.faceLandmark.depth, com.google.pixel.experimental2018.faceLandmark.ids, com.google.pixel.experimental2018.faceLandmark.xy, com.google.pixel.experimental2018.faceOrientation, com.google.pixel.experimental2018.faceSkipFrame, com.google.pixel.experimental2019.SensorModeFullFov, com.google.pixel.experimental2020.faceAttribute.count, com.google.pixel.experimental2020.faceAttribute.ids, com.google.pixel.experimental2020.faceAttribute.scores, com.google.pixel.experimental2020.faceAttribute.value, com.google.pixel.experimental2020.faceDetectionTimeStamp, com.google.pixel.experimental2021.computerVisionMode, com.google.pixel.experimental2021.dynamicProfilingEnabled, com.google.pixel.experimental2021.faceAuthUseCase, com.google.pixel.experimental2022.faceRectangleSkinArea, com.google.pixel.experimental2023.optimalMlOutputEnabled, com.google.pixel.experimental2025.postProcZoom.targetZoomRatio, com.google.pixel.experimental2025.sensorBinningFactor, com.google.pixel.faceAuth.faceAuthScalerCropRegion
+  [Limitations on Camera 3]
+    - Physical sub-camera of logical camera 0; direct opening or independent stream support depends on HAL logical-camera rules.
+
+=== CAMERA ID: 1 ===
+[Identification]
+  Lens Facing              : FRONT
+  Hardware Support Level   : FULL [Supported]
+  Available Capabilities   : BACKWARD_COMPATIBLE, BURST_CAPTURE, MANUAL_POST_PROCESSING, MANUAL_SENSOR, RAW, READ_SENSOR_SETTINGS, SECURE_IMAGE_DATA, STREAM_USE_CASE
+  Physical Camera IDs      : None
+  Sensor Orientation       : 270 deg
+  Active Array Size        : 4208x3072 [0, 0, 4208, 3072]
+  Pixel Array Size         : 4208x3072 (12.93 MP)
+  Sensor Physical Size     : 4.71 x 3.44 mm
+[Manual Controls]
+  MANUAL_SENSOR            : Supported (Exposure & ISO ranges reported)
+  MANUAL_POST_PROCESSING   : Supported
+  READ_SENSOR_SETTINGS     : Supported
+  Exposure Time Range      : 12428 .. 1000007525 ns (12.4 us (1/80463 s) .. 1.00 s)
+  ISO Sensitivity Range    : 47 .. 6009
+  Max Analog Sensitivity   : 751
+  Max Frame Duration       : 1000007525 ns
+  Frame Duration Range     : 16666666 .. 1000007525 ns (16.67 ms (~1/60 s) .. 1.00 s)
+  Minimum Focus Distance   : 0.00 D (Fixed / infinity)
+  Hyperfocal Distance      : 0.00 D (Fixed / infinity)
+  Focus Calibration        : APPROXIMATE
+  AF Modes                 : OFF
+  AE Modes                 : OFF, ON
+  AWB Modes                : OFF, AUTO, INCANDESCENT, FLUORESCENT, WARM_FLUORESCENT, DAYLIGHT, CLOUDY_DAYLIGHT, TWILIGHT, SHADE
+  AE Compensation Range    : [-24, 24]
+  AE Compensation Step     : 1/6 (0.167 EV), range [-4.00 .. +4.00 EV]
+  AE Lock Available        : Supported
+  AWB Lock Available       : Supported
+[Lens & Stabilization]
+  Available Apertures      : f/2.2
+  Available Focal Lengths  : 2.74 mm
+  Optical Stabilization    : OFF
+  Video Stabilization      : OFF, ON, PREVIEW_STABILIZATION
+  Lens Distortion          : LENS_DISTORTION: 0.089372806, -0.19823122, 0.07643518, 0.0, 0.0
+  Distortion Correction    : OFF, FAST
+  Intrinsic Calibration    : 2446.4287, 2446.4287, 2104.0, 1536.0, 0.0
+[RAW Capabilities]
+  RAW_SENSOR Support       : Supported (2 RAW_SENSOR size(s) exposed)
+  RAW Formats Exposed      : RAW_SENSOR, RAW10
+  Maximum RAW Output Size  : 4208x3072 (12.93 MP)
+  RAW Output Resolutions   : 4208x3072, 2104x1536
+  Color Filter Arrangement : BGGR
+  Sensor White Level       : 1023
+  DNG Capture Feasibility  : Requires runtime testing (RAW_SENSOR present, READ_SENSOR_SETTINGS present, CFA=BGGR; DngCreator requires TotalCaptureResult verification at runtime)
+  RAW + JPEG Simultaneous  : Supported (CameraDeviceSetup=true (1920x1080 + JPEG 4208x3072 + RAW 4208x3072))
+[JPEG & Preview Capabilities]
+  Max Preview Resolution   : 1920x1080 (Camera2 PREVIEW <=1080p bound; max PRIVATE is 4208x3072)
+  Max PRIVATE Resolution   : 4208x3072 (12.93 MP)
+  High-Res Capture         : Unsupported (No high-res or max-res streams exposed)
+  JPEG Resolutions (15)    : 4208x3072, 4032x3024, 4000x3000, 4032x2268, 3840x2160, 4000x2000, 3264x2448, 3264x1836, 2560x1920, 2688x1512, 1920x1920, 2560x1280, 2048x1536, 1920x1440, 1920x1080
+  YUV_420_888 (32)         : 4208x3072, 4032x3024, 4000x3000, 4032x2268, 3840x2160, 4000x2000, 3264x2448, 3264x1836, 2560x1920, 2688x1512, 1920x1920, 2560x1280, 2048x1536, 1920x1440, 1920x1080, 1600x1200, 1920x960, 1792x1008, 1440x1080, 1344x1008, 1280x960, 1080x1080, 1280x720, 1024x768, 1024x576, 800x600, 720x480, 640x480, 640x360, 352x288, 320x240, 176x144
+  PRIVATE (32)             : 4208x3072, 4032x3024, 4000x3000, 4032x2268, 3840x2160, 4000x2000, 3264x2448, 3264x1836, 2560x1920, 2688x1512, 1920x1920, 2560x1280, 2048x1536, 1920x1440, 1920x1080, 1600x1200, 1920x960, 1792x1008, 1440x1080, 1344x1008, 1280x960, 1080x1080, 1280x720, 1024x768, 1024x576, 800x600, 720x480, 640x480, 640x360, 352x288, 320x240, 176x144
+  Other Output Formats     : FORMAT_0x3
+  Stream Combinations (76) :
+    - [Mandatory] Simple preview, GPU video processing, or no-preview video recording: PRIVATE(4208x3072)
+    - [Mandatory] No-viewfinder still image capture: JPEG(4208x3072)
+    - [Mandatory] In-application video/image processing: YUV_420_888(4208x3072)
+    - [Mandatory] Standard still imaging: PRIVATE(1920x1080) + JPEG(4208x3072)
+    - [Mandatory] In-app processing plus still capture: YUV_420_888(1920x1080) + JPEG(4208x3072)
+    - [Mandatory] Standard recording: PRIVATE(1920x1080) + PRIVATE(1920x1080)
+    - [Mandatory] Preview plus in-app processing: PRIVATE(1920x1080) + YUV_420_888(1920x1080)
+    - [Mandatory] Still capture plus in-app processing: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + JPEG(4208x3072)
+    - [Mandatory] High-resolution video recording with preview: PRIVATE(1920x1080) + PRIVATE(3840x2160)
+    - [Mandatory] High-resolution in-app video processing with preview: PRIVATE(1920x1080) + YUV_420_888(3840x2160)
+    - [Mandatory] Two-input in-app video processing: YUV_420_888(1920x1080) + YUV_420_888(3840x2160)
+    - [Mandatory] High-resolution recording with video snapshot: PRIVATE(1920x1080) + PRIVATE(3840x2160) + JPEG(3840x2160)
+    - [Mandatory] High-resolution in-app processing with video snapshot: PRIVATE(1920x1080) + YUV_420_888(3840x2160) + JPEG(3840x2160)
+    - [Mandatory] Two-input in-app processing with still capture: YUV_420_888(1920x1080) + YUV_420_888(1920x1080) + JPEG(4208x3072)
+    - [Mandatory] Maximum-resolution GPU processing with preview: PRIVATE(1920x1080) + PRIVATE(4208x3072)
+    - [Mandatory] Maximum-resolution in-app processing with preview: PRIVATE(1920x1080) + YUV_420_888(4208x3072)
+    - [Mandatory] Maximum-resolution two-input in-app processsing: YUV_420_888(1920x1080) + YUV_420_888(4208x3072)
+    - [Mandatory] Maximum-resolution GPU processing with preview: PRIVATE(4208x3072) + PRIVATE(4208x3072)
+    - [Mandatory] Maximum-resolution in-app processing with preview: PRIVATE(4208x3072) + YUV_420_888(4208x3072)
+    - [Mandatory] Maximum-resolution two-input in-app processing: YUV_420_888(4208x3072) + YUV_420_888(4208x3072)
+    - [Mandatory] Video recording with maximum-size video snapshot: PRIVATE(1920x1080) + PRIVATE(1920x1080) + JPEG(4208x3072)
+    - [Mandatory] Standard video recording plus maximum-resolution in-app processing: YUV_420_888(640x480) + PRIVATE(1920x1080) + YUV_420_888(4208x3072)
+    - [Mandatory] Preview plus two-input maximum-resolution in-app processing: YUV_420_888(640x480) + YUV_420_888(1920x1080) + YUV_420_888(4208x3072)
+    - [Mandatory] No-preview DNG capture: RAW_SENSOR(4208x3072)
+    - [Mandatory] Standard DNG capture: PRIVATE(1920x1080) + RAW_SENSOR(4208x3072)
+    - [Mandatory] In-app processing plus DNG capture: YUV_420_888(1920x1080) + RAW_SENSOR(4208x3072)
+    - [Mandatory] Video recording with DNG capture: PRIVATE(1920x1080) + PRIVATE(1920x1080) + RAW_SENSOR(4208x3072)
+    - [Mandatory] Preview with in-app processing and DNG capture: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + RAW_SENSOR(4208x3072)
+    - [Mandatory] Two-input in-app processing plus DNG capture: YUV_420_888(1920x1080) + YUV_420_888(1920x1080) + RAW_SENSOR(4208x3072)
+    - [Mandatory] Still capture with simultaneous JPEG and DNG: PRIVATE(1920x1080) + JPEG(4208x3072) + RAW_SENSOR(4208x3072)
+    - [Mandatory] In-app processing with simultaneous JPEG and DNG: YUV_420_888(1920x1080) + JPEG(4208x3072) + RAW_SENSOR(4208x3072)
+    - [Concurrent] In-app video / image processing: YUV_420_888(1920x1440)
+    - [Concurrent] preview / preview to GPU: PRIVATE(1920x1440)
+    - [Concurrent] No view-finder still image capture: JPEG(1920x1440)
+    - [Concurrent] Two-input in app video / image processing: YUV_420_888(1280x720) + YUV_420_888(1920x1440)
+    - [Concurrent] High resolution video recording with preview: PRIVATE(1280x720) + PRIVATE(1920x1440)
+    - [Concurrent] In-app video / image processing with preview: PRIVATE(1280x720) + YUV_420_888(1920x1440)
+    - [Concurrent] In-app video / image processing with preview: YUV_420_888(1280x720) + PRIVATE(1920x1440)
+    - [Concurrent] Standard still image capture: PRIVATE(1280x720) + JPEG(1920x1440)
+    - [Concurrent] Standard still image capture: YUV_420_888(1280x720) + JPEG(1920x1440)
+    - [PreviewStab] Stabilized preview, GPU video processing, or no-preview stabilized recording: PRIVATE(1920x1440)
+    - [PreviewStab] Stabilized preview, GPU video processing, or no-preview stabilized recording: YUV_420_888(1920x1440)
+    - [PreviewStab] Standard JPEG still imaging with stabilized preview: JPEG(4208x3072) + PRIVATE(1920x1440)
+    - [PreviewStab] Standard YUV still imaging with stabilized preview: YUV_420_888(4208x3072) + PRIVATE(1920x1440)
+    - [PreviewStab] Standard YUV still imaging with stabilized in-app image processing stream: YUV_420_888(4208x3072) + YUV_420_888(1920x1440)
+    - [PreviewStab] Standard JPEG still imaging with stabilized in-app image processing stream: JPEG(4208x3072) + YUV_420_888(1920x1440)
+    - [PreviewStab] High-resolution video recording with preview both streams stabilized: PRIVATE(1920x1440) + PRIVATE(1920x1080)
+    - [PreviewStab] High-resolution video recording with preview both streams stabilized: PRIVATE(1920x1440) + YUV_420_888(1920x1080)
+    - [PreviewStab] High-resolution video recording with preview both streams stabilized: YUV_420_888(1920x1440) + YUV_420_888(1920x1080)
+    - [PreviewStab] High-resolution video recording with preview both streams stabilized: YUV_420_888(1920x1440) + PRIVATE(1920x1080)
+    - [UseCase] Simple preview: PRIVATE(1920x1080)
+    - [UseCase] Simple in-application image processing: YUV_420_888(1920x1080)
+    - [UseCase] Simple video recording: PRIVATE(3840x2160)
+    - [UseCase] Simple in-application video processing: YUV_420_888(3840x2160)
+    - [UseCase] Simple JPEG still capture: JPEG(4208x3072)
+    - [UseCase] Simple YUV still capture: YUV_420_888(4208x3072)
+    - [UseCase] Multi-purpose stream for preview, video and still capture: PRIVATE(1920x1440)
+    - [UseCase] Multi-purpose YUV stream for preview, video and still capture: YUV_420_888(1920x1440)
+    - [UseCase] Simple video call: PRIVATE(1920x1440)
+    - [UseCase] Simple YUV video call: YUV_420_888(1920x1440)
+    - [UseCase] Preview with JPEG still image capture: PRIVATE(1920x1080) + JPEG(4208x3072)
+    - [UseCase] Preview with YUV still image capture: PRIVATE(1920x1080) + YUV_420_888(4208x3072)
+    - [UseCase] Preview with video recording: PRIVATE(1920x1080) + PRIVATE(3840x2160)
+    - [UseCase] Preview with in-application video processing: PRIVATE(1920x1080) + YUV_420_888(3840x2160)
+    - [UseCase] Preview with in-application image processing: PRIVATE(1920x1080) + YUV_420_888(1920x1080)
+    - [UseCase] Preview with video call: PRIVATE(1920x1080) + PRIVATE(1920x1440)
+    - [UseCase] Preview with YUV video call: PRIVATE(1920x1080) + YUV_420_888(1920x1440)
+    - [UseCase] Multi-purpose stream with JPEG still capture: PRIVATE(1920x1440) + JPEG(4208x3072)
+    - [UseCase] Multi-purpose stream with YUV still capture: PRIVATE(1920x1440) + YUV_420_888(4208x3072)
+    - [UseCase] Multi-purpose YUV stream with JPEG still capture: YUV_420_888(1920x1440) + JPEG(4208x3072)
+    - [UseCase] Multi-purpose YUV stream with YUV still capture: YUV_420_888(1920x1440) + YUV_420_888(4208x3072)
+    - [UseCase] YUV and JPEG concurrent still image capture (for testing): YUV_420_888(1920x1080) + JPEG(4208x3072)
+    - [UseCase] Preview, video record and JPEG video snapshot: PRIVATE(1920x1080) + PRIVATE(3840x2160) + JPEG(3840x2160)
+    - [UseCase] Preview, in-application video processing and JPEG video snapshot: PRIVATE(1920x1080) + YUV_420_888(3840x2160) + JPEG(3840x2160)
+    - [UseCase] Preview, in-application image processing, and JPEG still image capture: PRIVATE(1920x1080) + YUV_420_888(1920x1080) + JPEG(4208x3072)
+    - CameraDeviceSetup probe (PRIV + JPEG + RAW_SENSOR): Supported (CameraDeviceSetup=true (1920x1080 + JPEG 4208x3072 + RAW 4208x3072))
+[Colour & Processing]
+  Colour Correction Modes  : TRANSFORM_MATRIX, FAST, HIGH_QUALITY
+  Aberration Modes         : OFF
+  Noise Reduction Modes    : OFF, FAST, HIGH_QUALITY
+  Edge Enhancement Modes   : OFF, FAST, HIGH_QUALITY
+  Tone-Map Modes           : CONTRAST_CURVE, FAST, HIGH_QUALITY
+  Tone-Map Max Curve Pts   : 65
+  Dynamic Range Profiles   : [Supported] STANDARD
+  Colour Space Profiles    : [Unsupported]
+    None
+  Request Keys (84)       : android.blackLevel.lock, android.colorCorrection.aberrationMode, android.colorCorrection.gains, android.colorCorrection.mode, android.colorCorrection.transform, android.control.aeAntibandingMode, android.control.aeExposureCompensation, android.control.aeLock, android.control.aeMode, android.control.aePrecaptureTrigger, android.control.aeRegions, android.control.aeTargetFpsRange, android.control.afMode, android.control.afTrigger, android.control.awbLock, android.control.awbMode, android.control.captureIntent, android.control.effectMode, android.control.enableZsl, android.control.mode, android.control.postRawSensitivityBoost, android.control.sceneMode, android.control.videoStabilizationMode, android.control.zoomMethod, android.control.zoomRatio, android.distortionCorrection.mode, android.edge.mode, android.flash.mode, android.flash.strengthLevel, android.hotPixel.mode, android.jpeg.gpsLocation, android.jpeg.orientation, android.jpeg.quality, android.jpeg.thumbnailQuality, android.jpeg.thumbnailSize, android.lens.aperture, android.lens.filterDensity, android.lens.focalLength, android.lens.focusDistance, android.lens.opticalStabilizationMode, android.noiseReduction.mode, android.reprocess.effectiveExposureFactor, android.scaler.cropRegion, android.sensor.exposureTime, android.sensor.frameDuration, android.sensor.sensitivity, android.sensor.testPatternMode, android.shading.mode, android.statistics.faceDetectMode, android.statistics.hotPixelMapMode, android.statistics.lensShadingMapMode, android.tonemap.curve, android.tonemap.mode, com.google.internal.IsCameraApp1P, com.google.internal.OutputIntent, com.google.internal.ProcessingMode, com.google.internal.SensorBinningMode, com.google.internal.Video60to30FPSThermalThrottle, com.google.internal.VideoFpsThrottle, com.google.internal.hdrplus.displayP3Enabled, com.google.internal.proxyAeExposureCompensation, com.google.internal.proxyCameraId, com.google.internal.proxyCameraMirrorMode, com.google.internal.proxyCameraToken, com.google.internal.proxyGraphFailureReason, com.google.internal.proxyManualAwbControlFactors, com.google.internal.proxyManualAwbControlMode, com.google.internal.thermal_throttling, com.google.internal.videoTelephonyCallMode, com.google.pixel.experimental2016.3a.hybrid_ae_enable, com.google.pixel.experimental2017.request.disable_hdrplus, com.google.pixel.experimental2019.SensorModeFullFov, com.google.pixel.experimental2020.eisMode, com.google.pixel.experimental2021.captureStatus, com.google.pixel.experimental2021.computerVisionMode, com.google.pixel.experimental2021.dynamicProfilingEnabled, com.google.pixel.experimental2021.faceAuthUseCase, com.google.pixel.experimental2021.lookaheadEisMode, com.google.pixel.experimental2021.motionDeblur.enabled, com.google.pixel.experimental2022.sensorSyncMode, com.google.pixel.experimental2023.optimalMlOutputEnabled, com.google.pixel.experimental2024.IsCameraExtensions, com.google.pixel.experimental2024.isCameraLaunch, com.google.pixel.experimental2025.postProcZoom.targetZoomRatio
+  Result Keys (103)        : android.blackLevel.lock, android.colorCorrection.aberrationMode, android.colorCorrection.gains, android.colorCorrection.mode, android.colorCorrection.transform, android.control.aeAntibandingMode, android.control.aeExposureCompensation, android.control.aeLock, android.control.aeMode, android.control.aePrecaptureTrigger, android.control.aeRegions, android.control.aeState, android.control.aeTargetFpsRange, android.control.afMode, android.control.afState, android.control.afTrigger, android.control.awbLock, android.control.awbMode, android.control.awbState, android.control.captureIntent, android.control.effectMode, android.control.enableZsl, android.control.mode, android.control.postRawSensitivityBoost, android.control.sceneMode, android.control.videoStabilizationMode, android.control.zoomMethod, android.control.zoomRatio, android.edge.mode, android.extension.nightModeIndicator, android.flash.mode, android.flash.state, android.flash.strengthLevel, android.hotPixel.mode, android.info.deviceType, android.jpeg.gpsLocation, android.jpeg.orientation, android.jpeg.quality, android.jpeg.thumbnailQuality, android.jpeg.thumbnailSize, android.lens.aperture, android.lens.distortion, android.lens.filterDensity, android.lens.focalLength, android.lens.focusDistance, android.lens.focusRange, android.lens.intrinsicCalibration, android.lens.opticalStabilizationMode, android.lens.poseRotation, android.lens.poseTranslation, android.lens.state, android.noiseReduction.mode, android.reprocess.effectiveExposureFactor, android.request.pipelineDepth, android.scaler.cropRegion, android.sensor.dynamicBlackLevel, android.sensor.dynamicWhiteLevel, android.sensor.exposureTime, android.sensor.frameDuration, android.sensor.greenSplit, android.sensor.neutralColorPoint, android.sensor.noiseProfile, android.sensor.rollingShutterSkew, android.sensor.sensitivity, android.sensor.testPatternMode, android.sensor.timestamp, android.shading.mode, android.statistics.faceDetectMode, android.statistics.faces, android.statistics.hotPixelMap, android.statistics.hotPixelMapMode, android.statistics.lensIntrinsicsSamples, android.statistics.lensShadingMapMode, android.statistics.oisSamples, android.statistics.sceneFlicker, android.tonemap.curve, android.tonemap.mode, com.google.internal.IsMetadataValid, com.google.internal.hdrplus.displayP3Enabled, com.google.internal.proxyCameraOrientation, com.google.internal.proxyGraphFailureReason, com.google.pixel.experimental2016.3a.hybrid_ae_enable, com.google.pixel.experimental2017.request.disable_hdrplus, com.google.pixel.experimental2018.faceLandmark.count, com.google.pixel.experimental2018.faceLandmark.depth, com.google.pixel.experimental2018.faceLandmark.ids, com.google.pixel.experimental2018.faceLandmark.xy, com.google.pixel.experimental2018.faceOrientation, com.google.pixel.experimental2018.faceSkipFrame, com.google.pixel.experimental2019.SensorModeFullFov, com.google.pixel.experimental2020.faceAttribute.count, com.google.pixel.experimental2020.faceAttribute.ids, com.google.pixel.experimental2020.faceAttribute.scores, com.google.pixel.experimental2020.faceAttribute.value, com.google.pixel.experimental2020.faceDetectionTimeStamp, com.google.pixel.experimental2021.computerVisionMode, com.google.pixel.experimental2021.dynamicProfilingEnabled, com.google.pixel.experimental2021.faceAuthUseCase, com.google.pixel.experimental2022.faceRectangleSkinArea, com.google.pixel.experimental2023.optimalMlOutputEnabled, com.google.pixel.experimental2025.postProcZoom.targetZoomRatio, com.google.pixel.experimental2025.sensorBinningFactor, com.google.pixel.faceAuth.faceAuthScalerCropRegion
+
+3. UNKNOWN OR INACCESSIBLE VALUES
+---------------------------------
+None reported.
+
+4. POTENTIAL IMPLEMENTATION LIMITATIONS
+---------------------------------------
+None identified from static characteristics (runtime testing still required for capture pipelines).
