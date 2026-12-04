@@ -1,0 +1,4 @@
+- Auto Pixel hardware catalog (Pixel 1 to 10a, Pro, Fold, Tablet) and dynamic diagnostic report naming.
+- Optical lens discovery with physical RAW pinning (setPhysicalCameraId) and per-frame Bayer metadata resolution.
+- Strict Camera2 unbinned Max-Res capture fixes and quick HUD toggle on supported sensors.
+- Deferred mid-capture session reconfiguration, safer executor/abort handling, and Extensions / JPEG_R capability probing.

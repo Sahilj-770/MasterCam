@@ -1,0 +1,9 @@
+MasterCam is a manual and computational Camera2 camera app built for Google Pixel hardware.
+
+Features implemented:
+* Manual controls: Hardware-ranged ISO (with analog vs digital gain ceiling indicator), shutter speed, manual focus distance, EV compensation, and Kelvin (CCT) plus preset white balance.
+* Multi-lens & physical sensor support: Automatic rear/front optical lens discovery (Ultra-Wide, Main, 2x, Telephoto, and foldable inner front cameras where exposed), physical RAW stream pinning via OutputConfiguration.setPhysicalCameraId, and per-frame active physical sensor calibration lookup.
+* RAW & computational capture modes: Save JPEG, RAW (DNG), or RAW+J; capture 4-frame Bayer RAW noise-reduction stacks (4F NR) or 3-frame +/-2 EV HDR exposure brackets (3F HDR) while keeping the 0 EV base DNG; optional Ultra HDR Gainmap output and native JPEG_R capture where supported by hardware.
+* High-res & ISP controls: Switch between HQ ISP and Pure modes (hardware noise reduction and edge enhancement off on single stills), select Open Gate or cropped aspect ratios and resolutions, and toggle unbinned maximum-resolution stills on sensors reporting ULTRA_HIGH_RESOLUTION_SENSOR.
+* Viewfinder assists & diagnostics: Live RGB/luma histogram with clip percentages, highlight zebras (>=94%), cyan focus peaking, gyro horizon level, 3x3 and Phi grids, color grading styles, and a Camera2 Hardware Diagnostics screen with plain-text report export.
+* Privacy & permissions: Requests only the CAMERA permission, with no internet permission, ads, or analytics.
