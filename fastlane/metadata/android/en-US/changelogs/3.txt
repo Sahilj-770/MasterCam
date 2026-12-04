@@ -1,0 +1,4 @@
+- Stable 1.0.0 release prepared for F-Droid reproducible builds.
+- Added MIT license, README, and Fastlane store metadata with screenshots.
+- Disabled Google Play dependencyInfo and release vcsInfo blocks in Gradle.
+- Includes multi-Pixel hardware catalog, physical RAW pinning, computational 4F NR & 3F HDR with Ultra HDR Gainmap, and Camera2 diagnostics.
