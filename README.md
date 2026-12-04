@@ -1,67 +1,174 @@
 # MasterCam
 
-A clean, Pro-grade manual and computational **Camera2** photography app built specifically for **Google Pixel** devices. MasterCam unlocks raw hardware sensor control, physical sub-lens routing, computational multi-frame RAW stacking & HDR exposure bracketing, and detailed Camera2 hardware diagnostics — with zero ads, zero analytics, and zero network permissions.
+A manual camera app built around Android's Camera2 API, with Pixel phones as the main focus.
 
-[![Beta Release](https://img.shields.io/badge/release-v1.0.0--beta.1-amber)](https://github.com/Sahilj-770/MasterCam/releases/tag/v1.0.0-beta.1)
-![Android](https://img.shields.io/badge/Android-10%2B%20(API%2029--37)-green)
-![Permissions](https://img.shields.io/badge/permissions-CAMERA%20only-blue)
+MasterCam started with a simple question: how much control can a third-party camera app get from Pixel hardware, and what can be done with that access without hiding the details from the person taking the photo?
 
----
+The app brings manual capture controls, RAW workflows, multi-frame experiments and camera diagnostics into one place. It is still evolving, and some features depend on what a phone's camera HAL exposes.
 
-## Why MasterCam? (User Benefits)
-
-- **True Manual Pro Controls**: Dial exact **ISO** (with clear indication of your sensor's analog vs digital gain ceiling from `SENSOR_MAX_ANALOG_SENSITIVITY`), **Shutter Speed** (clamped to your sensor's hardware exposure range), **Manual Focus** distance, **EV Compensation**, and **Kelvin (`CCT`) / Preset White Balance** (`AWB`, `Day`, `Cloudy`, `4000K`, `3200K`).
-- **Real Optical Lens Switching & Physical Sensor Pinning**: Automatically discovers logical multi-camera sub-lenses (`0.5x`/`0.6x` Ultra-Wide, `1x` Main Wide, `2x`, `4x`/`5x` Telephoto, and inner/outer front sensors on Foldables), pins physical RAW streams where supported via `OutputConfiguration.setPhysicalCameraId`, and resolves per-frame Bayer pattern (`RGGB`/`GRBG`/etc.) and white level via `LOGICAL_MULTI_CAMERA_ACTIVE_PHYSICAL_ID`.
-- **Computational RAW Pipelines (Preserves Base DNG)**:
-  - **`1F` (Single Frame)**: Direct Camera2 `JPEG`, `RAW (DNG)`, or `RAW+J` capture — using native hardware `ImageFormat.JPEG_R` Ultra HDR on supported Android 14+ devices.
-  - **`4F NR` (Multi-Frame RAW Stack)**: Captures a 4-frame RAW burst, aligns in Bayer quads, averages to suppress sensor noise, demosaics with Malvar-He-Cutler 5×5 interpolation, and optionally keeps the `0 EV` DNG.
-  - **`3F HDR` (HDR Exposure Bracket ±2 EV)**: Captures `-2 EV / 0 EV / +2 EV` RAW frames, fuses highlights and shadows, exports 10-bit **Ultra HDR Gainmap** JPEGs (`hdrgm` + MPF) when enabled, and preserves the `0 EV` base DNG.
-- **Unbinned 50 MP / Max-MP Mode (Supported Devices)**: Automatically enables a single-tap high-resolution toggle (`SCALER_STREAM_CONFIGURATION_MAP_MAXIMUM_RESOLUTION` + `SENSOR_PIXEL_MODE_MAXIMUM_RESOLUTION`) on Pixel sensors that expose `ULTRA_HIGH_RESOLUTION_SENSOR`.
-- **Pure Optical vs HQ ISP Mode**: Choose between hardware ISP noise reduction/sharpening (`HQ ISP`) or disabling hardware NR and edge enhancement (`Pure`) on single stills for cleaner manual post-processing.
-- **Open Gate & Full Resolution Control**: Shoot uncropped full active sensor readout (**Open Gate**) or switch cleanly across `4:3`, `16:9`, `2:1`, `1:1`, and every JPEG/RAW resolution exposed by your camera HAL.
-- **Distraction-Free Pro HUD & Assists**: Translucent floating control dials keep the viewfinder steady without shrinking preview size, paired with a live **RGB & Luma Histogram** (shadow/highlight clip percentages), **Exposure Zebras**, **Cyan Focus Peaking**, **Gyro Horizon Level**, **`3x3` / `Phi` Grids**, and customizable color looks (`Natural`, `Master Film`, `Master Rich`, `Cinema Warm`, `Mono Classic`).
-- **Built-in Camera2 Hardware Diagnostics**: Inspect every logical and physical camera ID, active array dimensions, exposure/ISO bounds, Camera2 capabilities, `CameraExtensionCharacteristics` (`AUTOMATIC`, `NIGHT`, `HDR`, `BOKEH`, `FACE_RETOUCH`), `JPEG_R` support, and export a full plain-text capability report (`<device>_camera_capability_report.txt`).
-- **Privacy First**: Only declares `android.permission.CAMERA`. No `INTERNET` permission, no telemetry, no accounts, no ads.
+**Current device focus:** Google Pixel 10a  
+**Current release:** [v1.0.0-beta.1](https://github.com/Sahilj-770/MasterCam/releases/tag/v1.0.0-beta.1)
 
 ---
 
-## Supported Devices
+## What it does
 
-MasterCam automatically identifies your Google Pixel at startup via [PixelDeviceCatalog](app/src/main/java/com/pixelmaster/camera/model/PixelDeviceCatalog.kt) (`Build.DEVICE` / `Build.HARDWARE` / `Build.SOC_MODEL`) and probes live Camera2 capabilities per lens:
+### Manual shooting
 
-| Generation | Supported Models (Codenames) | Optical Layout & Special Hardware | Verification Status |
-| :--- | :--- | :--- | :--- |
-| **Pixel 10 Series** | **Pixel 10a** (`stallion`) | `0.6x` UW + `1x` Wide (`12 MP` Main / `13.13 MP` UW Camera2 RAW+JPEG), Tensor G4 | **Tested Live** (Signed R8 APK on Android 17 / SDK 37) |
-| **Pixel 10 Series** | Pixel 10 (`frankel`), 10 Pro (`blazer`), 10 Pro XL (`mustang`), 10 Pro Fold (`rango`) | Triple rear (`0.5x/0.6x` UW + `1x` Wide + `5x` Tele), Tensor G5, Pro Max-Res, Foldable dual front | Camera2 contract & catalog ready *(untested on hardware)* |
-| **Pixel 9 Series** | Pixel 9 (`tokay`), 9 Pro (`caiman`), 9 Pro XL (`komodo`), 9 Pro Fold (`comet`), 9a (`tegu`) | `0.5x` UW + `1x` Wide (+ `5x` Tele on Pro/Fold), Tensor G4, Pro Max-Res | Camera2 contract & catalog ready *(untested on hardware)* |
-| **Pixel 8 Series** | Pixel 8 (`shiba`), 8 Pro (`husky`), 8a (`akita`) | `0.5x` UW + `1x` Wide (+ `5x` Tele on Pro), Tensor G3, 50/64 MP Max-Res | Camera2 contract & catalog ready *(untested on hardware)* |
-| **Pixel 7, Fold & Tablet** | Pixel 7 (`panther`), 7 Pro (`cheetah`), 7a (`lynx`), Fold (`felix`), Tablet (`tangorpro`) | Tensor G2, `JPEG_R` Ultra HDR (Android 14+), Foldable/Tablet display rotation mapping | Camera2 contract & catalog ready *(untested on hardware)* |
-| **Pixel 6 Series** | Pixel 6 (`oriole`), 6 Pro (`raven`), 6a (`bluejay`) | Tensor G1, `0.6x/0.7x` UW + `1x` Wide (+ `4x` Tele on Pro), Camera2 Extensions | Camera2 contract & catalog ready *(untested on hardware)* |
-| **Pixel 1 – 5a** | Pixel 1/XL..3a (`sailfish`..`bonito`), Pixel 4/4a/5/5a (`flame`..`barbet`) | Qualcomm Snapdragon, API 29 `SCALER_CROP_REGION` zoom fallback, single/dual lens | Camera2 contract & catalog ready *(untested on hardware)* |
-| **Unlisted / Future Pixels** | Any unrecognized Google Pixel codename | Heuristic SoC/form-factor identification + live Camera2 probing | Heuristic fallback |
+- Set ISO and shutter speed within the ranges reported by the sensor.
+- Adjust focus manually on lenses that expose focus-distance control.
+- Set white balance using presets or a colour temperature.
+- Adjust exposure compensation.
+- Choose the available camera lens and capture size rather than relying on a fixed preset list.
 
-> **Hardware Note**: Third-party Camera2 RAW & max-resolution availability depends on each Pixel's vendor HAL. For example, **Pixel 10a (`stallion`)** exposes binned `12 MP` (`4000×3000`) on `1x` and `13.13 MP` (`4208×3120`) on `0.6x` without `ULTRA_HIGH_RESOLUTION_SENSOR`, so the 50 MP / Max-MP toggle automatically appears only on sensors that expose unbinned maximum-resolution streams.
+The controls are bounded by the capabilities reported by Camera2. A control being present in Android's API does not mean every Pixel lens supports it.
+
+### RAW and multi-frame capture
+
+MasterCam includes several capture paths:
+
+- **Single frame:** JPEG, DNG, or RAW + JPEG.
+- **4-frame noise reduction:** captures a short RAW burst and combines aligned Bayer data to reduce noise. The original base DNG can be retained.
+- **3-frame HDR:** captures a bracket at -2, 0 and +2 EV, then combines the exposures. The base DNG can also be retained.
+- **Ultra HDR JPEG:** uses the camera's JPEG_R output where the device and Android version support it.
+
+These modes involve different trade-offs. Multi-frame capture is more sensitive to subject movement than a single exposure, so it is not a replacement for every situation.
+
+### Viewfinder tools
+
+The shooting interface includes:
+
+- RGB and luma histograms, including clipping information
+- Exposure zebras
+- Focus peaking
+- Gyroscope horizon level
+- Rule-of-thirds and Phi grids
+- Floating manual controls
+- A small set of colour looks: Natural, Master Film, Master Rich, Cinema Warm and Mono Classic
+
+### Camera diagnostics
+
+The built-in inspector reports what the device actually exposes through Camera2, including:
+
+- Logical and physical camera IDs
+- Sensor and active-array dimensions
+- Exposure and ISO ranges
+- RAW and JPEG output sizes
+- Camera2 request capabilities and keys
+- Camera extensions and JPEG_R availability
+
+Reports can be exported as a plain-text file. This is useful because Pixel models—and sometimes individual lenses on the same phone—do not expose identical capabilities.
 
 ---
 
-## Download
+## Pixel 10a notes
 
-- **Latest Beta (Signed Release APK)**: [MasterCam v1.0.0-beta.1](https://github.com/Sahilj-770/MasterCam/releases/tag/v1.0.0-beta.1)
+The Pixel 10a is the main device used for development and hardware verification.
+
+Its camera HAL exposes binned RAW capture on the rear cameras:
+
+| Lens | Camera2 RAW size |
+| --- | ---: |
+| Main wide (1×) | 4000 × 3000 |
+| Ultrawide (0.6×) | 4208 × 3120 |
+
+The Pixel 10a does **not** expose the `ULTRA_HIGH_RESOLUTION_SENSOR` capability in the tested configuration. That means MasterCam does not show a 50 MP / maximum-resolution RAW option on this device. The advertised sensor megapixel count should not be confused with the RAW output size available to third-party apps.
+
+MasterCam discovers lenses and capabilities at runtime. It does not assume that every Pixel has the same camera layout or supports every capture mode.
+
+### Device coverage
+
+The device catalog includes Pixel models from the original Pixel generation through the Pixel 10 series, including A-series, Pro, Fold and Tablet models.
+
+That catalog helps identify devices and organise capability checks; it is not a claim that every model has been physically tested. The Pixel 10a is the currently verified reference device. Other models need testing on their own hardware.
 
 ---
 
-## Building from Source
+## Privacy
 
-Requirements: **JDK 17+**, Android SDK (`compileSdk 37`), and Gradle wrapper included in the repo.
+The app currently requests camera access only.
+
+- No internet permission
+- No analytics or telemetry
+- No accounts
+- No ads
+
+Camera access is used to operate the camera and inspect its capabilities.
+
+---
+
+## Get the app
+
+The latest beta build is available on the [GitHub Releases page](https://github.com/Sahilj-770/MasterCam/releases).
+
+[Download MasterCam v1.0.0-beta.1](https://github.com/Sahilj-770/MasterCam/releases/tag/v1.0.0-beta.1)
+
+This is a beta release. Expect rough edges, and treat device-dependent features as experimental until tested on your phone.
+
+---
+
+## Build from source
+
+### Requirements
+
+- JDK 17 or newer
+- Android SDK with API 37
+- Android Studio or another Gradle-compatible environment
+
+The Gradle wrapper is included.
+
+Build and run the unit tests:
 
 ```bash
-# Run JVM unit tests and build debug APK
 ./gradlew testDebugUnitTest assembleDebug
+```
 
-# Build signed & R8-minified release APK (with your release keystore)
+The debug APK is written under:
+
+```
+app/build/outputs/apk/debug/
+```
+
+### Build a signed release
+
+Provide the signing values through environment variables. Keep your keystore and passwords out of the repository.
+
+**macOS / Linux**
+
+```bash
 export PIXEL_MASTER_KEYSTORE_PATH=/path/to/release.jks
 export PIXEL_MASTER_KEYSTORE_PASSWORD=your_store_password
-export PIXEL_MASTER_KEY_ALIAS=your_alias
+export PIXEL_MASTER_KEY_ALIAS=your_key_alias
 export PIXEL_MASTER_KEY_PASSWORD=your_key_password
+
 ./gradlew assembleRelease
 ```
+
+**Windows PowerShell**
+
+```powershell
+$env:PIXEL_MASTER_KEYSTORE_PATH="C:\path\to\release.jks"
+$env:PIXEL_MASTER_KEYSTORE_PASSWORD="your_store_password"
+$env:PIXEL_MASTER_KEY_ALIAS="your_key_alias"
+$env:PIXEL_MASTER_KEY_PASSWORD="your_key_password"
+
+.gradlew assembleRelease
+```
+
+If the signing variables are not provided, configure a release signing key before distributing a release build.
+
+---
+
+## A note on compatibility
+
+Camera2 is a device-facing API, not a promise that every camera implements every feature. RAW sizes, manual controls, physical-camera routing, stabilisation modes and high-resolution streams are reported by the device's camera HAL.
+
+For that reason, MasterCam checks capabilities at runtime and adapts its controls to the selected camera. If something is missing on a particular phone, it should be treated as a hardware limitation until a device-specific test proves otherwise.
+
+---
+
+## Development
+
+MasterCam is being developed as a native Android app in Kotlin with Jetpack Compose and Camera2. The focus is on direct capture control and understanding the image data coming from the phone—not on adding a large set of presets for the sake of it.
+
+Issues, device reports and reproducible camera bugs are useful. If you report a problem, include your Pixel model, Android version, selected lens and the exported camera capability report where possible.
