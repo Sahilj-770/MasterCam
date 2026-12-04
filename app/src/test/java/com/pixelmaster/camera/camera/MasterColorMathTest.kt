@@ -129,4 +129,38 @@ class MasterColorMathTest {
         val teleRatio = MasterColorMath.computeEquivalentZoomRatio(18.0f, 6.9f, 5.6f, 9.8f)
         assertEquals(4.57f, teleRatio, 0.1f)
     }
+
+    @Test
+    fun shouldUseMaxResolution_and50MpDimensionsBehaveCorrectly() {
+        assertTrue(
+            MasterColorMath.shouldUseMaxResolution(
+                supportsUltraHighRes = true,
+                highResModeEnabled = true,
+                pipeline = com.pixelmaster.camera.model.CapturePipelineMode.SINGLE,
+                hasMaxResOutputs = true
+            )
+        )
+        assertFalse(
+            MasterColorMath.shouldUseMaxResolution(
+                supportsUltraHighRes = true,
+                highResModeEnabled = true,
+                pipeline = com.pixelmaster.camera.model.CapturePipelineMode.RAW_STACK,
+                hasMaxResOutputs = true
+            )
+        )
+        assertFalse(
+            MasterColorMath.shouldUseMaxResolution(
+                supportsUltraHighRes = false,
+                highResModeEnabled = true,
+                pipeline = com.pixelmaster.camera.model.CapturePipelineMode.SINGLE,
+                hasMaxResOutputs = true
+            )
+        )
+
+        val proJpegs = listOf(8160 to 6144, 4080 to 3072, 3840 to 2160)
+        val openGate = MasterColorMath.filterDimensionsForAspect("open_gate", proJpegs, 4080, 3072)
+        assertEquals(listOf(8160 to 6144), openGate)
+        val fourByThree = MasterColorMath.filterDimensionsForAspect("4:3", proJpegs, 4080, 3072)
+        assertEquals(listOf(8160 to 6144, 4080 to 3072), fourByThree)
+    }
 }

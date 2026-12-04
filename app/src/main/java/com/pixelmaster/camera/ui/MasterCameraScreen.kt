@@ -192,6 +192,7 @@ fun MasterCameraScreen(
             onCycleFlash = onCycleFlash,
             onCycleFormat = onCycleFormat,
             onCyclePipeline = onCyclePipeline,
+            onToggleHighRes = onToggleHighRes,
             onSelectLens = onSelectLens,
             onFlipCamera = onFlipCamera,
             onSelectDialTab = onSelectDialTab,
@@ -290,6 +291,7 @@ private fun CameraViewfinderContent(
     onCycleFlash: () -> Unit,
     onCycleFormat: () -> Unit,
     onCyclePipeline: () -> Unit,
+    onToggleHighRes: () -> Unit,
     onSelectLens: (LensChoice) -> Unit,
     onFlipCamera: () -> Unit,
     onSelectDialTab: (ActiveDialTab) -> Unit,
@@ -339,16 +341,25 @@ private fun CameraViewfinderContent(
                 modifier = Modifier.fillMaxSize(),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
+                val activeProfile = uiState.activeProfile
+                val maxResChipLabel = activeProfile?.maxResJpegSizes?.firstOrNull()
+                    ?: activeProfile?.maxResRawSizes?.firstOrNull()
                 MinimalTopBar(
                     settings = uiState.settings,
-                    supportsRaw = uiState.activeProfile?.supportsRaw == true,
-                    hasFlash = uiState.activeProfile?.hasFlash == true,
+                    supportsRaw = activeProfile?.supportsRaw == true,
+                    hasFlash = activeProfile?.hasFlash == true,
+                    supportsUltraHighRes = activeProfile?.supportsUltraHighRes == true,
+                    maxResBadge = maxResChipLabel?.let {
+                        val mp = ((it.width.toLong() * it.height.toLong()) / 1_000_000.0).toInt().coerceAtLeast(1)
+                        "${mp}MP"
+                    } ?: "MAX",
                     styleSelected = uiState.activeTab == ActiveDialTab.STYLE,
                     settingsOpen = settingsOpen,
                     onOpenSettings = onOpenSettingsPage,
                     onCycleFlash = onCycleFlash,
                     onCycleFormat = onCycleFormat,
                     onCyclePipeline = onCyclePipeline,
+                    onToggleHighRes = onToggleHighRes,
                     onToggleStyle = { onSelectDialTab(ActiveDialTab.STYLE) }
                 )
 
@@ -622,12 +633,15 @@ private fun MinimalTopBar(
     settings: ManualCameraSettings,
     supportsRaw: Boolean,
     hasFlash: Boolean,
+    supportsUltraHighRes: Boolean,
+    maxResBadge: String,
     styleSelected: Boolean,
     settingsOpen: Boolean,
     onOpenSettings: () -> Unit,
     onCycleFlash: () -> Unit,
     onCycleFormat: () -> Unit,
     onCyclePipeline: () -> Unit,
+    onToggleHighRes: () -> Unit,
     onToggleStyle: () -> Unit
 ) {
     val gearAngle by animateFloatAsState(
@@ -794,6 +808,35 @@ private fun MinimalTopBar(
                         fontSize = 11.5.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = pipelineFg
+                    )
+                }
+            }
+            if (supportsUltraHighRes) {
+                val hiResActive = settings.highResModeEnabled
+                val hiResBg by animateColorAsState(
+                    targetValue = if (hiResActive) PixelColors.ProAmber.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.06f),
+                    animationSpec = tween(180),
+                    label = "hiResBg"
+                )
+                val hiResFg by animateColorAsState(
+                    targetValue = if (hiResActive) PixelColors.ProAmber else PixelColors.TextPrimary,
+                    animationSpec = tween(180),
+                    label = "hiResFg"
+                )
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(hiResBg)
+                        .clickable(onClick = onToggleHighRes)
+                        .padding(horizontal = 9.dp, vertical = 5.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = maxResBadge,
+                        fontFamily = FontFamily.Monospace,
+                        fontSize = 11.5.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = hiResFg
                     )
                 }
             }

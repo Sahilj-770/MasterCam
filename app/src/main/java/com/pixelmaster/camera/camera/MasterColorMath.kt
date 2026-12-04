@@ -515,14 +515,26 @@ object MasterColorMath {
         return (focalRatio * sensorScale).coerceIn(0.3f, 15.0f)
     }
 
+    fun shouldUseMaxResolution(
+        supportsUltraHighRes: Boolean,
+        highResModeEnabled: Boolean,
+        pipeline: CapturePipelineMode,
+        hasMaxResOutputs: Boolean
+    ): Boolean = supportsUltraHighRes &&
+        highResModeEnabled &&
+        pipeline == CapturePipelineMode.SINGLE &&
+        hasMaxResOutputs
+
     fun resolveStreamPlan(
         profile: RuntimeCameraProfile,
         settings: ManualCameraSettings
     ): ResolvedStreamPlan {
-        val useMaxRes = profile.supportsUltraHighRes &&
-            settings.highResModeEnabled &&
-            settings.capturePipeline == CapturePipelineMode.SINGLE &&
-            profile.maxResJpegSizes.isNotEmpty()
+        val useMaxRes = shouldUseMaxResolution(
+            supportsUltraHighRes = profile.supportsUltraHighRes,
+            highResModeEnabled = settings.highResModeEnabled,
+            pipeline = settings.capturePipeline,
+            hasMaxResOutputs = profile.maxResJpegSizes.isNotEmpty() || profile.maxResRawSizes.isNotEmpty()
+        )
         val effectiveJpegs = if (useMaxRes) {
             (profile.maxResJpegSizes + profile.availableJpegSizes)
                 .distinctBy { it.width to it.height }

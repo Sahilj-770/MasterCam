@@ -8,6 +8,7 @@ import android.hardware.camera2.CameraCharacteristics
 import android.hardware.camera2.CameraManager
 import android.hardware.camera2.CameraMetadata
 import android.hardware.camera2.params.ColorSpaceTransform
+import android.hardware.camera2.params.StreamConfigurationMap
 import android.os.Build
 import android.util.Log
 import android.util.Range
@@ -258,11 +259,10 @@ class CameraProfileResolver(private val context: Context) {
         val map = chars.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP) ?: return null
         val sensorMap = sensorChars.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP) ?: map
 
-        val jpegSizes = map.getOutputSizes(ImageFormat.JPEG)
-            ?.toList()
-            ?.distinctBy { it.width to it.height }
-            ?.sortedByDescending { it.width.toLong() * it.height.toLong() }
-            .orEmpty()
+        val jpegSizes = (map.getOutputSizes(ImageFormat.JPEG)?.toList().orEmpty() +
+            safeHighResOutputSizes(map, ImageFormat.JPEG))
+            .distinctBy { it.width to it.height }
+            .sortedByDescending { it.width.toLong() * it.height.toLong() }
         val bestJpeg = jpegSizes.firstOrNull() ?: Size(1920, 1080)
         val targetRatio = bestJpeg.width.toDouble() / bestJpeg.height.toDouble()
 
@@ -288,23 +288,26 @@ class CameraProfileResolver(private val context: Context) {
         val supportsRaw = (CameraMetadata.REQUEST_AVAILABLE_CAPABILITIES_RAW in sensorCaps ||
             CameraMetadata.REQUEST_AVAILABLE_CAPABILITIES_RAW in caps) && bestRaw != null
 
-        val supportsUltraHighRes = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-            (CameraMetadata.REQUEST_AVAILABLE_CAPABILITIES_ULTRA_HIGH_RESOLUTION_SENSOR in sensorCaps ||
-                CameraMetadata.REQUEST_AVAILABLE_CAPABILITIES_ULTRA_HIGH_RESOLUTION_SENSOR in caps)
         val maxResMap = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             sensorChars.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP_MAXIMUM_RESOLUTION)
                 ?: chars.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP_MAXIMUM_RESOLUTION)
         } else null
-        val maxResJpegSizes = maxResMap?.getOutputSizes(ImageFormat.JPEG)
-            ?.toList()
-            ?.distinctBy { it.width to it.height }
-            ?.sortedByDescending { it.width.toLong() * it.height.toLong() }
-            .orEmpty()
-        val maxResRawSizes = maxResMap?.getOutputSizes(ImageFormat.RAW_SENSOR)
-            ?.toList()
-            ?.distinctBy { it.width to it.height }
-            ?.sortedByDescending { it.width.toLong() * it.height.toLong() }
-            .orEmpty()
+        val maxResJpegSizes = maxResMap?.let {
+            (it.getOutputSizes(ImageFormat.JPEG)?.toList().orEmpty() +
+                safeHighResOutputSizes(it, ImageFormat.JPEG))
+                .distinctBy { s -> s.width to s.height }
+                .sortedByDescending { s -> s.width.toLong() * s.height.toLong() }
+        }.orEmpty()
+        val maxResRawSizes = maxResMap?.let {
+            (it.getOutputSizes(ImageFormat.RAW_SENSOR)?.toList().orEmpty() +
+                safeHighResOutputSizes(it, ImageFormat.RAW_SENSOR))
+                .distinctBy { s -> s.width to s.height }
+                .sortedByDescending { s -> s.width.toLong() * s.height.toLong() }
+        }.orEmpty()
+        val supportsUltraHighRes = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            (CameraMetadata.REQUEST_AVAILABLE_CAPABILITIES_ULTRA_HIGH_RESOLUTION_SENSOR in sensorCaps ||
+                CameraMetadata.REQUEST_AVAILABLE_CAPABILITIES_ULTRA_HIGH_RESOLUTION_SENSOR in caps) &&
+            (maxResJpegSizes.isNotEmpty() || maxResRawSizes.isNotEmpty())
         val supportsHardwareJpegR = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             runCatching { ImageFormat.JPEG_R in map.outputFormats }.getOrDefault(false)
         } else false
@@ -453,6 +456,11 @@ class CameraProfileResolver(private val context: Context) {
         val elems = Array(9) { Rational(0, 1) }
         copyElements(elems, 0)
         return FloatArray(9) { i -> elems[i].toFloat() }
+    }
+
+    private fun safeHighResOutputSizes(map: StreamConfigurationMap, format: Int): List<Size> {
+        return runCatching { map.getHighResolutionOutputSizes(format)?.toList() }
+            .getOrNull().orEmpty()
     }
 
     private fun safeChars(manager: CameraManager, id: String): CameraCharacteristics? {

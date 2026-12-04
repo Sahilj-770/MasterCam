@@ -481,6 +481,13 @@ class Camera2Controller(
                 try {
                     val executor = safeHandlerExecutor(handler)
                     if (effectivePipeline == CapturePipelineMode.SINGLE) {
+                        val isMaxResCapture = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+                            MasterColorMath.shouldUseMaxResolution(
+                                supportsUltraHighRes = profile.supportsUltraHighRes,
+                                highResModeEnabled = currentSettings.highResModeEnabled,
+                                pipeline = effectivePipeline,
+                                hasMaxResOutputs = profile.maxResJpegSizes.isNotEmpty() || profile.maxResRawSizes.isNotEmpty()
+                            )
                         val builder = device.createCaptureRequest(CameraDevice.TEMPLATE_STILL_CAPTURE)
                         if (pending.expectHalJpeg) {
                             jpegReader?.surface?.let { builder.addTarget(it) }
@@ -490,7 +497,10 @@ class Camera2Controller(
                         if (wantRawStream) {
                             rawReader?.surface?.let { builder.addTarget(it) }
                         }
-                        previewSurface?.let { builder.addTarget(it) }
+                        // Camera2 forbids mixing DEFAULT preview surfaces with MAXIMUM_RESOLUTION streams in one request.
+                        if (!isMaxResCapture) {
+                            previewSurface?.let { builder.addTarget(it) }
+                        }
                         applySettingsToBuilder(
                             builder = builder,
                             profile = profile,
@@ -1004,12 +1014,18 @@ class Camera2Controller(
             )
             if (edgeMode != null) builder.set(CaptureRequest.EDGE_MODE, edgeMode)
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
-                profile.supportsUltraHighRes &&
-                settings.highResModeEnabled &&
-                settings.capturePipeline == CapturePipelineMode.SINGLE
-            ) {
-                builder.set(CaptureRequest.SENSOR_PIXEL_MODE, CameraMetadata.SENSOR_PIXEL_MODE_MAXIMUM_RESOLUTION)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && profile.supportsUltraHighRes) {
+                val useMaxResRequest = isCapture && MasterColorMath.shouldUseMaxResolution(
+                    supportsUltraHighRes = profile.supportsUltraHighRes,
+                    highResModeEnabled = settings.highResModeEnabled,
+                    pipeline = settings.capturePipeline,
+                    hasMaxResOutputs = profile.maxResJpegSizes.isNotEmpty() || profile.maxResRawSizes.isNotEmpty()
+                )
+                builder.set(
+                    CaptureRequest.SENSOR_PIXEL_MODE,
+                    if (useMaxResRequest) CameraMetadata.SENSOR_PIXEL_MODE_MAXIMUM_RESOLUTION
+                    else CameraMetadata.SENSOR_PIXEL_MODE_DEFAULT
+                )
             }
             if (requestRawMetadata && profile.supportsLensShadingMap) {
                 builder.set(
@@ -1030,9 +1046,26 @@ class Camera2Controller(
     }
 
     private fun resolveLogicalFallbackRawSize(plan: ResolvedStreamPlan, profile: RuntimeCameraProfile): android.util.Size? {
-        val logicalSizes = activeCharacteristics?.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
-            ?.getOutputSizes(ImageFormat.RAW_SENSOR)
-            ?.toList()
+        val useMaxRes = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            MasterColorMath.shouldUseMaxResolution(
+                supportsUltraHighRes = profile.supportsUltraHighRes,
+                highResModeEnabled = currentSettings.highResModeEnabled,
+                pipeline = currentSettings.capturePipeline,
+                hasMaxResOutputs = profile.maxResRawSizes.isNotEmpty() || profile.maxResJpegSizes.isNotEmpty()
+            )
+        val activeMap = if (useMaxRes) {
+            activeCharacteristics?.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP_MAXIMUM_RESOLUTION)
+                ?: activeCharacteristics?.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
+        } else {
+            activeCharacteristics?.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
+        }
+        val logicalSizes = activeMap
+            ?.let { map ->
+                val base = map.getOutputSizes(ImageFormat.RAW_SENSOR)?.toList().orEmpty()
+                val highRes = runCatching { map.getHighResolutionOutputSizes(ImageFormat.RAW_SENSOR)?.toList() }
+                    .getOrNull().orEmpty()
+                (base + highRes)
+            }
             ?.distinctBy { it.width to it.height }
             ?.sortedByDescending { it.width.toLong() * it.height.toLong() }
             .orEmpty()
